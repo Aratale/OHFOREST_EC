@@ -3,14 +3,19 @@ document.addEventListener('DOMContentLoaded', function() {
     const sideMenu = document.getElementById('side-menu');
     const overlay = document.getElementById('overlay');
 
-    function toggleMenu() {
-        hamburger.classList.toggle('active');
+    // ハンバーガーメニューのクリックイベント
+    hamburger.addEventListener('click', function() {
+        this.classList.toggle('active');
         sideMenu.classList.toggle('active');
         overlay.classList.toggle('active');
-    }
+    });
 
-    hamburger.addEventListener('click', toggleMenu);
-    overlay.addEventListener('click', toggleMenu);
+    // オーバーレイのクリックイベント
+    overlay.addEventListener('click', function() {
+        hamburger.classList.remove('active');
+        sideMenu.classList.remove('active');
+        overlay.classList.remove('active');
+    });
 
     const header = document.querySelector('.header');
     const firstViewLogo = document.querySelector('.hero__logo');

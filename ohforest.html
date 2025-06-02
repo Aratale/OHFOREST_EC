@@ -18,15 +18,28 @@
         <!-- link -->
         <link rel="icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-        <link rel="stylesheet" href="css/default.css" />
        
         <!-- Zen Old Mincho font -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Monomaniac+One&family=Noto+Sans+JP:wght@100..900&family=Noto+Serif+JP:wght@200..900&family=Zen+Maru+Gothic:wght@500&family=Zen+Old+Mincho&display=swap" rel="stylesheet">
         
+        <!-- css-->
+        <link rel="stylesheet" href="css/default.css" />
+        <style>
+            body {
+                background-color: #0A2200;
+                color: #FFFFFF;
+                font-family: 'Zen Old Mincho', serif;
+                font-size: 24px;
+                margin: 0;
+                padding: 0;
+                overflow-x: hidden;
+            }
+        </style>
+
         <!-- JavaScript -->
-        <script src="javascript.js"></script>
+        <script src="javascript/javascript.js"></script>
         <!-- /JavaScript -->
     </head>
     <body>
@@ -81,7 +94,7 @@
                 <div class="hero-visual">
                     <img src="images/hero.png" alt="OHFOREST Hero Image" class="main-visual__image">
                     <img src="images/logo.png" alt="OHFOREST Logo" class="hero__logo">
-                    <a href="aboutus" class="link">About us</a>
+                    <a href="aboutus.html" class="link">About us</a>
                 </div>
             </section>
             <!----- /first_view section ----->
@@ -109,20 +122,68 @@
 
             <!----- products section ----->
             <section id="products" class="products">
-                <div id="ohforest">
-                    <img class="logo" src="images/logo.png" style="width: 100%; height: 100%; object-fit: cover;" alt="logo">
-                    <img id="ohforest_background" src="images/ohforest.png" style="width: 100%; height: 100%; object-fit: cover;" alt="ohforest_background">
+                <div id="ohforest" class="product-item">
+                    <img class="product-image" src="images/ohforest.png" alt="ohforest_background">
+                    <div class="product-overlay">
+                        <img class="overlay-image" src="images/of_overlay.png" alt="ohforest_overlay">
+                        <div class="product-text">
+                            <!--<h2>OHFOREST</h2>-->
+                            <p>イベント出店時にご購入いただけます。<br>1点もの・フルオーダー承ります。</p>
+                        </div>
+                    </div>
                 </div>
-                <div id="os_garden">
-                    <img class="logo" src="images/logo.png" style="width: 100%; height: 100%; object-fit: cover;" alt="logo">
-                    <img id="osgarden_background" src="images/osgarden.png" style="width: 100%; height: 100%; object-fit: cover;" alt="ohforest_background">
+                <div id="os_garden" class="product-item">
+                    <img class="product-image" src="images/osgarden.png" alt="osgarden_background">
+                    <div class="product-overlay">
+                        <img class="overlay-image" src="images/osg_overlay.png" alt="osgarden_overlay">
+                        <div class="product-text">
+                            <!--<h2>O's garden</h2>-->
+                            <p>2025年　新たに新たに「O's Garden」を設立し、<br>オンラインでの販売を開始いたしました。</p>
+                        </div>
+                    </div>
                 </div>
             </section>
             <!----- /products section ----->
 
             <!----- information section ----->
             <section id="information" class="information">
-                <!-- お知らせのコンテンツ -->
+                <div class="information__container">
+                    <h1 class="information__title">Information</h1>
+                    <ul class="information__list">
+                        <li class="information__item">
+                            <a href="#" class="information__link">
+                                <div class="information__content">
+                                    <img src="images/info1.png" alt="Information 1">
+                                    <p>【O's garden】<br>
+                                    '25 Spring Collection<br>
+                                    先行販売開始しました。</p>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="information__item">
+                            <a href="#" class="information__link">
+                                <div class="information__content">
+                                    <img src="images/info2.png" alt="Information 2">
+                                    <p>【O's garden】<br>
+                                    ローズちゃまシリーズ<br>
+                                    新作が登場いたしました。</p>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="information__item">
+                            <a href="#" class="information__link">
+                                <div class="information__content">
+                                    <img src="images/info3.png" alt="Information 3">
+                                    <p>【OHFOREST】<br>
+                                    2025年6月4日〜10日<br>
+                                    神戸大丸<br>
+                                    イベントスペースA</p>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                    <a href="#news" class="information__news-link">ニュース一覧</a>
+                </div>
             </section>
             <!----- /information section ----->
         </main>
