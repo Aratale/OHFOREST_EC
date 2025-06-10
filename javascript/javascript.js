@@ -1,20 +1,54 @@
 document.addEventListener('DOMContentLoaded', function() {
     const hamburger = document.getElementById('hamburger');
+    const closeButton = document.getElementById('close-button');
     const sideMenu = document.getElementById('side-menu');
     const overlay = document.getElementById('overlay');
+    const menuItems = document.querySelectorAll('.side-menu__link');
+    const mainContent = document.querySelector('main');
 
-    // ハンバーガーメニューのクリックイベント
-    hamburger.addEventListener('click', function() {
-        this.classList.toggle('active');
+    function toggleMenu() {
+        hamburger.classList.toggle('active');
+        closeButton.classList.toggle('active');
         sideMenu.classList.toggle('active');
         overlay.classList.toggle('active');
-    });
+        document.body.classList.toggle('menu-open');
+    }
 
-    // オーバーレイのクリックイベント
-    overlay.addEventListener('click', function() {
+    function closeMenu() {
         hamburger.classList.remove('active');
+        closeButton.classList.remove('active');
         sideMenu.classList.remove('active');
         overlay.classList.remove('active');
+        document.body.classList.remove('menu-open');
+    }
+
+    hamburger.addEventListener('click', function(e) {
+        e.preventDefault();
+        toggleMenu();
+    });
+
+    closeButton.addEventListener('click', function(e) {
+        e.preventDefault();
+        closeMenu();
+    });
+
+    overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) {
+            e.preventDefault();
+            closeMenu();
+        }
+    });
+
+    // メニュー項目クリック時にメニューを閉じる
+    menuItems.forEach(item => {
+        item.addEventListener('click', closeMenu);
+    });
+
+    // ESCキーでメニューを閉じる
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && sideMenu.classList.contains('active')) {
+            closeMenu();
+        }
     });
 
     const header = document.querySelector('.header');
