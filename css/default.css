@@ -732,183 +732,195 @@ img[src*="instagram"]:hover {
 .footer {
 	position: relative;
 	width: 100%;
-	color: #F1F3F4;
-	padding: 80px 0;
-	font-family: 'Zen Old Mincho', serif;
-	font-size: 16px;
-	line-height: 1.6;
-	background-color: #0A2200;
+	padding-top: 80px;
+	padding-bottom: 70px;
+	background-image: url('../images/footer.png');
+	background-size: cover;
+	background-position: center bottom;
+	background-repeat: no-repeat;
 }
 
 .footer__image {
 	position: absolute;
-	top: 0;
+	bottom: 0;
 	left: 0;
 	width: 100%;
 	height: auto;
-	display: block;
-	object-fit: none;
-	object-position: center;
+	z-index: -1;
 }
 
 .footer__content {
 	position: relative;
 	width: 100%;
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	max-width: 1400px;
+	max-width: 1200px;
 	margin: 0 auto;
 	padding: 0 40px;
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	color: #F1F3F4;
+	font-family: 'Zen Old Mincho', serif;
+	font-size: 16px;
+	line-height: 1.6;
 	box-sizing: border-box;
+}
+
+.footer-top-section {
+	display: flex;
+	align-items: center;
+	margin-bottom: 20px;
 }
 
 .ohforest_footer,
 .orsgarden_footer,
 .address_footer {
+	flex: 1;
 	display: flex;
 	flex-direction: column;
-	padding: 0 40px;
 	align-items: flex-start;
-	position: relative;
 }
 
-.ohforest_footer::after,
-.orsgarden_footer::after {
-	content: '';
-	position: absolute;
-	right: 0;
-	top: 50%;
-	transform: translateY(-50%);
-	height: 80%;
-	width: 1px;
-	background-color: rgba(241, 243, 244, 0.3);
+.ohforest_footer {
+	padding-right: 40px;
+	border-right: 2px solid rgba(241, 243, 244, 0.3);
 }
 
-.footer__title {
-	font-size: 20px;
-	margin-bottom: 32px;
-	letter-spacing: 0.1em;
+.orsgarden_footer {
+	padding-left: 60px;
+	padding-right: 60px;
+	border-right: 2px solid rgba(241, 243, 244, 0.3);
 }
 
-.footer__link {
-	color: #F1F3F4;
-	text-decoration: none;
-	font-size: 16px;
-	margin-bottom: 16px;
-	transition: all 0.3s ease;
-	display: block;
-}
-
-.footer__link:hover {
-	opacity: 0.7;
-}
-
-.footer__social {
-	display: flex;
-	gap: 16px;
-	margin-top: 32px;
-}
-
-.footer__social img {
-	width: 24px;
-	height: 24px;
-	opacity: 0.8;
-	transition: opacity 0.3s ease;
-}
-
-.footer__social img:hover {
-	opacity: 1;
+.address_footer {
+	padding-left: 40px;
+	text-align: right;
+	align-items: flex-end;
 }
 
 .address_footer p {
 	font-size: 16px;
-	line-height: 1.6;
-	margin-bottom: 16px;
+}
+
+.footer__logo img {
+	height: 90px;
+	width: auto;
+	margin-bottom: 0;
+	margin-right: 60px;
+	object-fit: contain;
+}
+
+.footer__links a {
+	display: block;
+	margin-bottom: 5px;
+	color: #FFFFFF;
+	transition: opacity 0.3s ease;
+}
+
+.footer__links a:hover {
+	opacity: 0.7;
+}
+
+.footer__social-links {
+	margin-top: 20px;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+}
+
+.footer__social-links a {
+	display: flex;
+	align-items: center;
+	margin-bottom: 10px;
+	text-decoration: none;
+	color: #F1F3F4;
+	transition: opacity 0.3s ease;
+}
+
+.footer__social-links a:hover {
+	opacity: 0.7;
+}
+
+.footer__social-links a span {
+	/* margin-left: 10px; */
+}
+
+.footer__social-links img {
+	width: 24px;
+	height: 24px;
+	object-fit: contain;
+	flex-shrink: 0;
+	display: block;
+}
+
+.footer__social-icon-wrapper {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 30px;
+	flex-shrink: 0;
+	margin-right: 10px;
 }
 
 .footer__copyright {
-	position: relative;
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	width: 100%;
 	text-align: center;
-	margin-top: 80px;
-	font-size: 14px;
-	opacity: 0.8;
-	z-index: 1;
-}
-
-@media (max-width: 1024px) {
-	.footer {
-		padding: 60px 0;
-	}
-
-	.footer__content {
-		padding: 0 20px;
-	}
-
-	.ohforest_footer,
-	.orsgarden_footer,
-	.address_footer {
-		padding: 0 20px;
-	}
+	padding: 20px 0;
+	font-size: 16px;
+	color: rgba(241, 243, 244, 0.7);
 }
 
 @media (max-width: 768px) {
-	.footer {
-		padding: 40px 0;
-	}
-
 	.footer__content {
-		grid-template-columns: 1fr;
-		gap: 40px;
+		flex-direction: column;
+		padding: 30px 20px;
 	}
 
 	.ohforest_footer,
 	.orsgarden_footer,
 	.address_footer {
-		align-items: center;
+		width: 100%;
+		padding: 20px 0;
 		text-align: center;
-		padding: 0;
+		align-items: center;
+		border-right: none;
 	}
 
-	.ohforest_footer::after,
-	.orsgarden_footer::after {
-		display: none;
+	.orsgarden_footer {
+		padding-left: 30px;
+		padding-right: 30px;
 	}
 
-	.footer__social {
+	.address_footer {
+		text-align: center;
+		align-items: center;
+	}
+
+	.address_footer p {
+		font-size: 16px;
+	}
+
+	.footer__social-links {
+		align-items: center;
+	}
+
+	.footer__social-links a {
 		justify-content: center;
 	}
 
-	.footer__copyright {
-		margin-top: 40px;
+	.footer__social-links a span {
+		/* margin-left: 10px; */
+	}
+
+	.footer__social-links img {
+		display: block;
+	}
+
+	.footer__social-icon-wrapper {
+		justify-content: center;
+		width: 30px;
+		margin-right: 10px;
 	}
 }
-
-.footer__logo {
-	float: left;
-}
-
-.footer__links {
-	float: left;
-}
-
-.footer__social {
-	float: left;
-}
-
-.ohforest_footer {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 40px;
-}
-
-.footer__logo {
-    flex-shrink: 0; /* ロゴのサイズは縮まないように */
-}
-
-.footer__links {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-}
-/* /footer */
