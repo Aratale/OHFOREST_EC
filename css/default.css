@@ -303,7 +303,7 @@ body.menu-open main {
 }
 
 .first_view.other-page {
-	padding-top: 120px;
+	padding-top: 80px;
 	box-sizing: border-box;
 }
 
@@ -761,6 +761,9 @@ img[src*="instagram"]:hover {
 	width: 100%;
 	padding-top: 80px;
 	padding-bottom: 70px;
+	background-color: #0A2200;
+	padding: 60px 0 20px;
+	margin-top: 0;
 	background-image: url('../images/footer.png');
 	background-size: cover;
 	background-position: center bottom;
@@ -965,223 +968,563 @@ img[src*="instagram"]:hover {
   
   /* === History Section === */
   .history {
-	padding: 6rem 2rem;
+	padding: 60px 0;
 	background-color: #0A2200;
   }
   
   .history h1 {
 	text-align: center;
-	font-size: 2.5rem;
-	margin-bottom: 4rem;
-	color: #F1F3F4;
+	margin-bottom: 60px;
   }
   
   .timeline {
-	display: flex;
-	flex-direction: column;
-	gap: 4rem;
-	max-width: 1200px;
+	position: relative;
+	max-width: 1000px;
 	margin: 0 auto;
+	padding: 0 20px;
   }
   
-  .event {
-	display: flex;
-	flex-direction: row;
-	align-items: center;
-	gap: 2rem;
-  }
-  
-  .event:nth-child(even) {
-	flex-direction: row-reverse;
-  }
-  
-  .event img {
-	width: 50%;
-	border-radius: 12px;
-	object-fit: cover;
-  }
-  
-  .event .text {
-	width: 50%;
-  }
-  
-  .event h3 {
-	font-size: 1.8rem;
-	margin-bottom: 1rem;
-	color: #F1F3F4;
-  }
-  
-  .event p {
-	font-size: 1rem;
-	line-height: 1.8;
-	color: #ccc;
-  }
-  
-  /* === Artist Section === */
-  .artist {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	padding: 6rem 2rem;
-	background-color: #0A2200;
-  }
-  
-  .artist img {
-	max-width: 300px;
-	border-radius: 12px;
-	margin-bottom: 2rem;
-  }
-  
-  .artist .bio {
-	max-width: 800px;
-	text-align: center;
-	font-size: 1rem;
-	line-height: 2;
-	color: #F1F3F4;
-  }
-  
-  .artist .bio a {
-	color: #F1F3F4;
-	text-decoration: underline;
-  }
-  
-  /* === Button in history (O's Garden button) === */
-  .button img {
-	width: 200px;
-	margin-top: 1rem;
-	transition: transform 0.3s ease;
-  }
-  
-  .button img:hover {
-	transform: scale(1.05);
-  }
-  
-  /* === Responsive === */
-  @media (max-width: 768px) {
-	.event {
-	  flex-direction: column !important;
-	}
-  
-	.event img,
-	.event .text {
-	  width: 100%;
-	}
-  
-	.artist {
-	  padding: 4rem 1rem;
-	}
-  
-	.hero-visual p {
-	  padding: 0 1rem;
-	  font-size: 1rem;
-	}
-  
-	.timeline {
-	  gap: 3rem;
-	}
-  }
-  
-  /* ===== History Section 精密再現版 ===== */
-.history {
-	padding: 6rem 1.5rem;
-	background-color: #0A2200;
-  }
-  
-  .history h1 {
-	font-size: 2.8rem;
-	text-align: center;
-	margin-bottom: 4rem;
-	font-family: 'Zen Old Mincho', serif;
-	color: #F1F3F4;
-  }
-  
-  .timeline {
-	display: flex;
-	flex-direction: column;
-	gap: 5rem;
-	max-width: 1200px;
-	margin: 0 auto;
+  .timeline img[src*="line.png"] {
+	position: absolute;
+	left: 50%;
+	transform: translateX(-50%);
+	height: 100%;
+	width: auto;
+	z-index: 1;
   }
   
   .event {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 3rem;
-  }
-  
-  .event:nth-child(even) {
+	margin-bottom: 40px;
+	position: relative;
+	z-index: 2;
+	padding: 0 30px;
+}
+
+.event:nth-child(odd) {
+	flex-direction: row;
+}
+
+.event:nth-child(even) {
 	flex-direction: row-reverse;
-  }
-  
-  .event img {
+}
+
+.event img {
+	width: 40%;
+	height: auto;
+	object-fit: cover;
+}
+
+.event .text {
+	width: 50%;
+	padding: 15px;
+}
+
+.event .text h3 {
+	font-size: 20px;
+	margin-bottom: 10px;
+}
+
+.event .text p {
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+/* === Artist Section === */
+.artist {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 60px 20px 180px;
+	min-height: 100vh;
+	box-sizing: border-box;
+}
+
+.artist h1 {
+	text-align: center;
+	width: 100%;
+	margin-bottom: 40px;
+	position: relative;
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+.artist-content {
+	display: flex;
+	justify-content: space-between;
+	width: 100%;
+	align-items: center;
+	flex: 1;
+}
+
+.artist img {
+	width: 45%;
+	height: auto;
+	object-fit: cover;
+	max-height: 70vh;
+}
+
+.artist .bio {
+	width: 45%;
+	padding: 20px;
+}
+
+.artist .bio p {
+	font-size: 16px;
+	line-height: 1.8;
+	margin-bottom: 20px;
+}
+
+.artist .bio a {
+	color: #F1F3F4;
+	text-decoration: underline;
+}
+
+/* === Button in history (O's Garden button) === */
+.button img {
+	width: 200px;
+	margin-top: 1rem;
+	transition: transform 0.3s ease;
+}
+
+.button img:hover {
+	transform: scale(1.05);
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+	.event {
+		flex-direction: column;
+		padding: 0 15px;
+	}
+
+	.event:nth-child(odd) {
+		flex-direction: column;
+	}
+
+	.event:nth-child(even) {
+		flex-direction: column;
+	}
+
+	.event img,
+	.event .text {
+		width: 100%;
+	}
+
+	.event .text {
+		text-align: center;
+	}
+
+	.event .text h3 {
+		font-size: 1.6rem;
+	}
+
+	.event .text p {
+		font-size: 0.95rem;
+	}
+
+	.artist {
+		min-height: auto;
+		padding: 20px;
+	}
+
+	.artist-content {
+		flex-direction: column;
+	}
+
+	.artist img {
+		width: 100%;
+		max-height: none;
+		margin-bottom: 20px;
+	}
+
+	.artist .bio {
+		width: 100%;
+	}
+
+	.hero-visual p {
+		padding: 0 1rem;
+		font-size: 1rem;
+	}
+
+	.timeline {
+		gap: 3rem;
+	}
+}
+
+/* ===== History Section 精密再現版 ===== */
+.history {
+	padding: 60px 0;
+	background-color: #0A2200;
+}
+
+.history h1 {
+	font-size: 2.8rem;
+	text-align: center;
+	margin-bottom: 4rem;
+	font-family: 'Zen Old Mincho', serif;
+	color: #F1F3F4;
+}
+
+.timeline {
+	position: relative;
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 0 20px;
+}
+
+.timeline img[src*="line.png"] {
+	position: absolute;
+	left: 50%;
+	transform: translateX(-50%);
+	height: 100%;
+	width: auto;
+	z-index: 1;
+}
+
+.event {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 60px;
+	position: relative;
+	z-index: 2;
+	padding: 0 50px;
+}
+
+.event:nth-child(odd) {
+	flex-direction: row-reverse;
+}
+
+.event:nth-child(even) {
+	flex-direction: row;
+}
+
+.event img {
 	width: 40%;
 	max-width: 480px;
 	height: auto;
 	border-radius: 12px;
 	box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-  }
-  
-  .event .text {
+}
+
+.event .text {
 	width: 60%;
 	text-align: left;
-  }
-  
-  .event .text h3 {
+}
+
+.event .text h3 {
 	font-size: 1.8rem;
 	margin-bottom: 1rem;
 	color: #F1F3F4;
 	font-weight: 600;
-  }
-  
-  .event .text p {
+}
+
+.event .text p {
 	font-size: 1rem;
 	line-height: 2;
 	color: #D8D8D8;
 	font-family: 'Noto Serif JP', serif;
-  }
-  
-  /* ボタン画像（O's Gardenリンク） */
-  .event .button img {
+}
+
+/* ボタン画像（O's Gardenリンク） */
+.event .button img {
 	width: 200px;
 	margin-top: 1.5rem;
 	transition: transform 0.3s ease;
-  }
-  
-  .event .button img:hover {
+}
+
+.event .button img:hover {
 	transform: scale(1.05);
-  }
-  
-  /* ===== Responsive ===== */
-  @media (max-width: 1024px) {
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
 	.event {
-	  flex-direction: column;
+		flex-direction: column;
 	}
-  
+
+	.event:nth-child(odd) {
+		flex-direction: column;
+	}
+
 	.event:nth-child(even) {
-	  flex-direction: column;
+		flex-direction: column;
 	}
-  
+
 	.event img,
 	.event .text {
-	  width: 100%;
+		width: 100%;
 	}
-  
-	.event .text {
-	  text-align: center;
-	}
-  
-	.event .text h3 {
-	  font-size: 1.6rem;
-	}
-  
-	.event .text p {
-	  font-size: 0.95rem;
-	}
-  }
 
-  /* osg_btn.png のボタンの角丸をなくすための修正 */
-  .button img[src="images/osg_btn.png"] {
-    border-radius: 0;
+	.event .text {
+		text-align: center;
+	}
+
+	.event .text h3 {
+		font-size: 1.6rem;
+	}
+
+	.event .text p {
+		font-size: 0.95rem;
+	}
+}
+
+/* osg_btn.png のボタンの角丸をなくすための修正 */
+.button img[src="images/osg_btn.png"] {
+	border-radius: 0;
+}
+
+@media screen and (max-width: 768px) {
+	.event {
+		flex-direction: column;
+	}
+
+	.event:nth-child(odd) {
+		flex-direction: column;
+	}
+
+	.event:nth-child(even) {
+		flex-direction: column;
+	}
+
+	.event:nth-child(even) .text,
+	.event:nth-child(even) img {
+		order: 0;
+	}
+}
+
+h1 {
+	font-size: 40px;
+	margin-bottom: 40px;
+}
+
+.history h1 {
+	text-align: center;
+	width: 100%;
+	margin-bottom: 40px;
+}
+
+.artist h1 {
+	text-align: center;
+	width: 100%;
+	margin-bottom: 40px;
+	position: relative;
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+/* ============================================
+   History Timeline Section
+   Add this to your styles.css (or import separately)
+   ============================================ */
+
+/* Container wrapping the History section */
+.history-section {
+  position: relative;
+  padding: 60px 0;
+  background-color: #0a2200; /* match your green background */
+}
+
+/* Section title centered */
+.history-section .history-title {
+  font-family: var(--font-family-kaisei-harunoumi);
+  font-size: 40px;
+  color: var(--text-white);
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+/* The vertical line down the center */
+.history-section .timeline {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.history-section .timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 100%;
+  background: var(--text-white);
+}
+
+/* Individual timeline item */
+.history-section .timeline-item {
+  position: relative;
+  width: 50%;
+  padding: 20px 40px;
+  box-sizing: border-box;
+}
+.history-section .timeline-item .timeline-content {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 4px;
+}
+.history-section .timeline-item .timeline-image {
+  margin-top: 16px;
+}
+.history-section .timeline-item .timeline-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+/* Odd items on left, even on right */
+.history-section .timeline-item:nth-child(odd) {
+  left: 0;
+  text-align: left;
+}
+.history-section .timeline-item:nth-child(even) {
+  left: 50%;
+  text-align: right;
+}
+
+/* Circle marker */
+.history-section .timeline-item::before {
+  content: '';
+  position: absolute;
+  top: 30px;
+  width: 16px;
+  height: 16px;
+  background: var(--text-white);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #0a2200;
+}
+.history-section .timeline-item:nth-child(odd)::before {
+  right: -8px;
+}
+.history-section .timeline-item:nth-child(even)::before {
+  left: -8px;
+}
+
+/* Responsive: stack items on mobile */
+@media (max-width: 768px) {
+  .history-section .timeline-item,
+  .history-section .timeline-item:nth-child(odd),
+  .history-section .timeline-item:nth-child(even) {
+    left: 0 !important;
+    width: 100%;
+    padding-left: 20px;
+    padding-right: 20px;
+    text-align: left;
+  }
+  .history-section .timeline::before {
+    left: 20px;
+  }
+  .history-section .timeline-item::before {
+    left: 12px;
+    top: 24px;
+  }
+}
+
+/* =========================================
+   Collection Section Layout
+   Add this to your styles.css (below existing rules)
+============================================ */
+
+/*
+  HTML Structure:
+  <section class="collection-section">
+    <h2 class="collection-title">Collection</h2>
+    <div class="collection-grid">
+      <div class="collection-item">
+        <img src="images/xxx.png" alt="Nantoka Ring">
+        <h3 class="ring-name">Nantoka Ring</h3>
+        <p class="ring-price">参考価格：30万円</p>
+      </div>
+      <!-- repeat .collection-item for each ring -->
+    </div>
+    <hr class="collection-divider" />
+    <p class="collection-note">
+      イベント出店時にご購入いただけます。ルースオーダー等、下記メールアドレスより承ります。お気軽にお問い合わせください。
+    </p>
+  </section>
+*/
+
+/* Section wrapper */
+.collection-section {
+	padding: 60px 20px;
+	background: url('../images/background-texture.png') center/cover no-repeat;
   }
   
+  /* Title */
+  .collection-title {
+	font-family: var(--font-family-kaisei-harunoumi);
+	font-size: 40px;
+	color: var(--text-black);
+	text-align: center;
+	margin-bottom: 40px;
+  }
+  
+  /* Responsive grid for items */
+  .collection-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 40px;
+	max-width: 1200px;
+	margin: 0 auto 40px;
+  }
+  
+  /* Individual item */
+  .collection-item {
+	text-align: center;
+  }
+  .collection-item img {
+	width: 100%;
+	height: auto;
+	border-radius: 4px;
+  }
+  .ring-name {
+	font-family: var(--font-family-kaisei-harunoumi);
+	font-size: 24px;
+	margin: 16px 0 8px;
+  }
+  .ring-price {
+	font-family: var(--font-family-zen-old-mincho);
+	font-size: 16px;
+	letter-spacing: 2px;
+	margin: 0;
+  }
+  
+  /* Divider line between grid and note */
+  .collection-divider {
+	border: none;
+	border-top: 1px solid rgba(0, 0, 0, 0.2);
+	margin: 40px auto;
+	max-width: 1200px;
+  }
+  
+  /* Note below items */
+  .collection-note {
+	font-family: var(--font-family-zen-old-mincho);
+	font-size: 16px;
+	text-align: center;
+	max-width: 800px;
+	margin: 0 auto;
+	line-height: 1.6;
+  }
+  
+  /* Mobile tweaks */
+  @media (max-width: 768px) {
+	.collection-section {
+	  padding: 40px 16px;
+	}
+	.collection-title {
+	  font-size: 32px;
+	  margin-bottom: 24px;
+	}
+	.collection-grid {
+	  gap: 24px;
+	}
+  }
