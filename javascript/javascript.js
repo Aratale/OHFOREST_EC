@@ -5,6 +5,9 @@ document.addEventListener('DOMContentLoaded', function() {
     const overlay = document.getElementById('overlay');
     const menuItems = document.querySelectorAll('.side-menu__link');
     const mainContent = document.querySelector('main');
+    const header = document.querySelector('.header');
+    const mainVisual = document.querySelector('.main-visual__image');
+    const isOhforestPage = window.location.pathname.includes('ohforest.html');
 
     function toggleMenu() {
         hamburger.classList.toggle('active');
@@ -51,26 +54,24 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    const header = document.querySelector('.header');
-    const firstViewLogo = document.querySelector('.hero__logo');
-    let firstViewLogoBottom = 0;
-
-    function updateLogoPosition() {
-        const logoRect = firstViewLogo.getBoundingClientRect();
-        firstViewLogoBottom = logoRect.bottom;
-    }
-
+    // スクロール処理
     function handleScroll() {
-        updateLogoPosition();
-        if (firstViewLogoBottom < 0) {
-            header.classList.add('scrolled');
-        } else {
-            header.classList.remove('scrolled');
+        if (mainVisual && isOhforestPage) {
+            const mainVisualBottom = mainVisual.getBoundingClientRect().bottom;
+            const triggerPoint = window.innerHeight * 0.13; // 画面の13%の位置でトリガー
+            if (mainVisualBottom < triggerPoint) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
         }
     }
 
-    updateLogoPosition();
+    // ohforest.html以外のページではヘッダーを最初から表示
+    if (!isOhforestPage) {
+        header.classList.add('scrolled');
+    }
 
     window.addEventListener('scroll', handleScroll);
-    window.addEventListener('resize', updateLogoPosition);
+    window.addEventListener('resize', handleScroll);
 }); 
