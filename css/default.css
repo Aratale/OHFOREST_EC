@@ -26,7 +26,7 @@ body {
 }
 
 .header.scrolled {
-	background-color: #0A2200;
+	background-color: #071800;
 }
 
 .header__logo {
@@ -299,11 +299,38 @@ body.menu-open main {
 	position: relative;
 	width: 100%;
 	height: 100vh;
+	overflow: hidden;
+}
+
+.first_view.other-page {
+	padding-top: 120px;
+	box-sizing: border-box;
+}
+
+.first_view.other-page .hero-visual {
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	margin-bottom: calc(12rem - 80px);
-	background-color: #0A2200;
+	min-height: 100vh;
+	transform: translateY(-100px);
+}
+
+.first_view.other-page .hero-visual p {
+	position: relative;
+	text-align: center;
+	font-size: 24px;
+	margin: 20px 0;
+	padding: 0 20px;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 800px;
+}
+
+.first_view.other-page .hero-visual p:first-of-type {
+	font-size: 36px;
+	margin-bottom: 40px;
+	margin-top: 0;
 }
 
 .hero__content {
@@ -924,3 +951,237 @@ img[src*="instagram"]:hover {
 		margin-right: 10px;
 	}
 }
+
+/* === About Us Hero Section === */
+.hero-visual p {
+	font-size: 1.1rem;
+	line-height: 2;
+	color: #F1F3F4;
+	text-align: center;
+	max-width: 900px;
+	margin-bottom: 1rem;
+	z-index: 2;
+  }
+  
+  /* === History Section === */
+  .history {
+	padding: 6rem 2rem;
+	background-color: #0A2200;
+  }
+  
+  .history h1 {
+	text-align: center;
+	font-size: 2.5rem;
+	margin-bottom: 4rem;
+	color: #F1F3F4;
+  }
+  
+  .timeline {
+	display: flex;
+	flex-direction: column;
+	gap: 4rem;
+	max-width: 1200px;
+	margin: 0 auto;
+  }
+  
+  .event {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 2rem;
+  }
+  
+  .event:nth-child(even) {
+	flex-direction: row-reverse;
+  }
+  
+  .event img {
+	width: 50%;
+	border-radius: 12px;
+	object-fit: cover;
+  }
+  
+  .event .text {
+	width: 50%;
+  }
+  
+  .event h3 {
+	font-size: 1.8rem;
+	margin-bottom: 1rem;
+	color: #F1F3F4;
+  }
+  
+  .event p {
+	font-size: 1rem;
+	line-height: 1.8;
+	color: #ccc;
+  }
+  
+  /* === Artist Section === */
+  .artist {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 6rem 2rem;
+	background-color: #0A2200;
+  }
+  
+  .artist img {
+	max-width: 300px;
+	border-radius: 12px;
+	margin-bottom: 2rem;
+  }
+  
+  .artist .bio {
+	max-width: 800px;
+	text-align: center;
+	font-size: 1rem;
+	line-height: 2;
+	color: #F1F3F4;
+  }
+  
+  .artist .bio a {
+	color: #F1F3F4;
+	text-decoration: underline;
+  }
+  
+  /* === Button in history (O's Garden button) === */
+  .button img {
+	width: 200px;
+	margin-top: 1rem;
+	transition: transform 0.3s ease;
+  }
+  
+  .button img:hover {
+	transform: scale(1.05);
+  }
+  
+  /* === Responsive === */
+  @media (max-width: 768px) {
+	.event {
+	  flex-direction: column !important;
+	}
+  
+	.event img,
+	.event .text {
+	  width: 100%;
+	}
+  
+	.artist {
+	  padding: 4rem 1rem;
+	}
+  
+	.hero-visual p {
+	  padding: 0 1rem;
+	  font-size: 1rem;
+	}
+  
+	.timeline {
+	  gap: 3rem;
+	}
+  }
+  
+  /* ===== History Section 精密再現版 ===== */
+.history {
+	padding: 6rem 1.5rem;
+	background-color: #0A2200;
+  }
+  
+  .history h1 {
+	font-size: 2.8rem;
+	text-align: center;
+	margin-bottom: 4rem;
+	font-family: 'Zen Old Mincho', serif;
+	color: #F1F3F4;
+  }
+  
+  .timeline {
+	display: flex;
+	flex-direction: column;
+	gap: 5rem;
+	max-width: 1200px;
+	margin: 0 auto;
+  }
+  
+  .event {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 3rem;
+  }
+  
+  .event:nth-child(even) {
+	flex-direction: row-reverse;
+  }
+  
+  .event img {
+	width: 40%;
+	max-width: 480px;
+	height: auto;
+	border-radius: 12px;
+	box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+  
+  .event .text {
+	width: 60%;
+	text-align: left;
+  }
+  
+  .event .text h3 {
+	font-size: 1.8rem;
+	margin-bottom: 1rem;
+	color: #F1F3F4;
+	font-weight: 600;
+  }
+  
+  .event .text p {
+	font-size: 1rem;
+	line-height: 2;
+	color: #D8D8D8;
+	font-family: 'Noto Serif JP', serif;
+  }
+  
+  /* ボタン画像（O's Gardenリンク） */
+  .event .button img {
+	width: 200px;
+	margin-top: 1.5rem;
+	transition: transform 0.3s ease;
+  }
+  
+  .event .button img:hover {
+	transform: scale(1.05);
+  }
+  
+  /* ===== Responsive ===== */
+  @media (max-width: 1024px) {
+	.event {
+	  flex-direction: column;
+	}
+  
+	.event:nth-child(even) {
+	  flex-direction: column;
+	}
+  
+	.event img,
+	.event .text {
+	  width: 100%;
+	}
+  
+	.event .text {
+	  text-align: center;
+	}
+  
+	.event .text h3 {
+	  font-size: 1.6rem;
+	}
+  
+	.event .text p {
+	  font-size: 0.95rem;
+	}
+  }
+
+  /* osg_btn.png のボタンの角丸をなくすための修正 */
+  .button img[src="images/osg_btn.png"] {
+    border-radius: 0;
+  }
+  
