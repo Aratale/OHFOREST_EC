@@ -303,7 +303,7 @@ body.menu-open main {
 }
 
 .first_view.other-page {
-	padding-top: 80px;
+	padding-top: 120px;
 	box-sizing: border-box;
 }
 
@@ -991,7 +991,7 @@ img[src*="instagram"]:hover {
 	height: 100%;
 	width: auto;
 	z-index: 1;
-  }
+}
   
   .event {
 	display: flex;
@@ -999,8 +999,10 @@ img[src*="instagram"]:hover {
 	justify-content: space-between;
 	margin-bottom: 40px;
 	position: relative;
-	z-index: 2;
-	padding: 0 30px;
+	z-index: 5;
+	padding: 0;
+	min-height: 400px;
+	width: 100%;
 }
 
 .event:nth-child(odd) {
@@ -1015,11 +1017,17 @@ img[src*="instagram"]:hover {
 	width: 40%;
 	height: auto;
 	object-fit: cover;
+	position: relative;
+	z-index: 15;
 }
 
 .event .text {
 	width: 50%;
 	padding: 15px;
+	position: relative;
+	z-index: 15;
+	background-color: rgba(10, 34, 0, 0.8);
+	border-radius: 8px;
 }
 
 .event .text h3 {
@@ -1037,23 +1045,46 @@ img[src*="instagram"]:hover {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	max-width: 1200px;
+	width: 100%;
 	margin: 0 auto;
-	padding: 60px 20px 180px;
+	padding: 40px 20px 180px;
 	min-height: 100vh;
 	box-sizing: border-box;
+	position: relative;
+	background-image: url('../images/artist_bg.png');
+	background-position: center;
+	background-size: cover;
+	background-repeat: no-repeat;
+	background-color: #0A2200;
 }
+
+/* .artist::after {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: rgba(10, 34, 0, 0.3);
+	z-index: 1;
+} */
 
 .artist h1 {
 	text-align: center;
 	width: 100%;
-	margin-bottom: 40px;
+	margin-bottom: 60px;
 	position: relative;
 	left: 50%;
 	transform: translateX(-50%);
+	background-color: transparent;
+	padding: 20px 0;
+	z-index: 2;
+	/* box-shadow: 0 0 20px rgba(10, 34, 0, 0.5); */
 }
 
 .artist-content {
+	position: relative;
+	z-index: 2;
 	display: flex;
 	justify-content: space-between;
 	width: 100%;
@@ -1081,7 +1112,16 @@ img[src*="instagram"]:hover {
 
 .artist .bio a {
 	color: #F1F3F4;
-	text-decoration: underline;
+	text-decoration: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.artist .bio a img {
+	width: 20px;
+	height: 20px;
+	vertical-align: middle;
 }
 
 /* === Button in history (O's Garden button) === */
@@ -1190,31 +1230,84 @@ img[src*="instagram"]:hover {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	margin-bottom: 60px;
+	margin-bottom: 80px;
 	position: relative;
-	z-index: 2;
-	padding: 0 50px;
+	z-index: 10;
+	padding: 0;
+	min-height: 400px;
+	width: 100%;
 }
 
 .event:nth-child(odd) {
 	flex-direction: row-reverse;
+	justify-content: flex-end;
+}
+
+.event:nth-child(odd) .text {
+	margin-right: 0;
+	margin-left: auto;
+	position: absolute;
+	right: 0;
+}
+
+.event:nth-child(odd) img {
+	margin-left: 0;
+	margin-right: auto;
+	position: absolute;
+	left: 50px;
 }
 
 .event:nth-child(even) {
 	flex-direction: row;
+	justify-content: flex-start;
+}
+
+.event:nth-child(even) .text {
+	margin-left: 0;
+	margin-right: auto;
+	position: absolute;
+	left: 0;
+}
+
+.event:nth-child(even) img {
+	margin-right: 0;
+	margin-left: auto;
+	position: absolute;
+	right: 50px;
 }
 
 .event img {
 	width: 40%;
-	max-width: 480px;
+	max-width: 400px;
 	height: auto;
 	border-radius: 12px;
 	box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+	position: relative;
+	z-index: 15;
 }
 
 .event .text {
-	width: 60%;
+	width: 45%;
 	text-align: left;
+	position: relative;
+	z-index: 15;
+	background-color: rgba(10, 34, 0, 0.8);
+	padding: 20px;
+	border-radius: 8px;
+}
+
+.event:nth-child(even) .text {
+	margin-left: 0;
+	margin-right: auto;
+	position: absolute;
+	left: 0px;
+}
+
+.event:nth-child(odd) .text {
+	margin-right: 0;
+	margin-left: auto;
+	position: absolute;
+	right: 0px;
 }
 
 .event .text h3 {
@@ -1234,7 +1327,8 @@ img[src*="instagram"]:hover {
 /* ボタン画像（O's Gardenリンク） */
 .event .button img {
 	width: 200px;
-	margin-top: 1.5rem;
+	display: block;
+	margin: 1.5rem auto 0;
 	transition: transform 0.3s ease;
 }
 
@@ -1454,77 +1548,93 @@ h1 {
 
 /* Section wrapper */
 .collection-section {
-	padding: 60px 20px;
-	background: url('../images/background-texture.png') center/cover no-repeat;
-  }
-  
-  /* Title */
-  .collection-title {
-	font-family: var(--font-family-kaisei-harunoumi);
-	font-size: 40px;
-	color: var(--text-black);
+ padding: 60px 20px;
+ background: url('../images/background-texture.png') center/cover no-repeat;
+}
+
+/* Title */
+.collection-title {
+ font-family: var(--font-family-kaisei-harunoumi);
+ font-size: 40px;
+ color: var(--text-black);
+ text-align: center;
+ margin-bottom: 40px;
+}
+
+/* Responsive grid for items */
+.collection-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+ gap: 40px;
+ max-width: 1200px;
+ margin: 0 auto 40px;
+}
+
+/* Individual item */
+.collection-item {
+ text-align: center;
+}
+.collection-item img {
+ width: 100%;
+ height: auto;
+ border-radius: 4px;
+}
+.ring-name {
+ font-family: var(--font-family-kaisei-harunoumi);
+ font-size: 24px;
+ margin: 16px 0 8px;
+}
+.ring-price {
+ font-family: var(--font-family-zen-old-mincho);
+ font-size: 16px;
+ letter-spacing: 2px;
+ margin: 0;
+}
+
+/* Divider line between grid and note */
+.collection-divider {
+ border: none;
+ border-top: 1px solid rgba(0, 0, 0, 0.2);
+ margin: 40px auto;
+ max-width: 1200px;
+}
+
+/* Note below items */
+.collection-note {
+ font-family: var(--font-family-zen-old-mincho);
+ font-size: 16px;
+ text-align: center;
+ max-width: 800px;
+ margin: 0 auto;
+ line-height: 1.6;
+}
+
+/* Mobile tweaks */
+@media (max-width: 768px) {
+ .collection-section {
+   padding: 40px 16px;
+ }
+ .collection-title {
+   font-size: 32px;
+   margin-bottom: 24px;
+ }
+ .collection-grid {
+   gap: 24px;
+ }
+}
+
+/* テキスト内のボタンを中央に配置 */
+.event .text .button {
+	display: inline-block;
+	margin-top: 1.5rem;
+}
+
+/* テキスト内を中央寄せ */
+.event .text {
 	text-align: center;
-	margin-bottom: 40px;
-  }
-  
-  /* Responsive grid for items */
-  .collection-grid {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-	gap: 40px;
-	max-width: 1200px;
-	margin: 0 auto 40px;
-  }
-  
-  /* Individual item */
-  .collection-item {
-	text-align: center;
-  }
-  .collection-item img {
-	width: 100%;
-	height: auto;
-	border-radius: 4px;
-  }
-  .ring-name {
-	font-family: var(--font-family-kaisei-harunoumi);
-	font-size: 24px;
-	margin: 16px 0 8px;
-  }
-  .ring-price {
-	font-family: var(--font-family-zen-old-mincho);
-	font-size: 16px;
-	letter-spacing: 2px;
-	margin: 0;
-  }
-  
-  /* Divider line between grid and note */
-  .collection-divider {
-	border: none;
-	border-top: 1px solid rgba(0, 0, 0, 0.2);
-	margin: 40px auto;
-	max-width: 1200px;
-  }
-  
-  /* Note below items */
-  .collection-note {
-	font-family: var(--font-family-zen-old-mincho);
-	font-size: 16px;
-	text-align: center;
-	max-width: 800px;
-	margin: 0 auto;
-	line-height: 1.6;
-  }
-  
-  /* Mobile tweaks */
-  @media (max-width: 768px) {
-	.collection-section {
-	  padding: 40px 16px;
-	}
-	.collection-title {
-	  font-size: 32px;
-	  margin-bottom: 24px;
-	}
-	.collection-grid {
-	  gap: 24px;
-	}
-  }
+}
+.event .text h3,
+.event .text h4,
+.event .text p {
+	text-align: left;
+}
