@@ -1,13 +1,23 @@
 /* body */
 body {
 	background-color: #0A2200;
-	color: #FFFFFF;
+	color: #000000;
 	font-family: 'Zen Old Mincho', serif;
-	font-size: 24px;
+	font-size: 20px;
 	margin: 0;
-	padding: 0;
+	padding: 80px 0 0 0;
 	overflow-x: hidden;
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
 }
+
+h1 {
+	font-size: 40px;
+	margin-bottom: 40px;
+}
+
+
 /* /body */
 
 
@@ -1047,7 +1057,7 @@ img[src*="instagram"]:hover {
 	align-items: center;
 	width: 100%;
 	margin: 0 auto;
-	padding: 40px 20px 180px;
+	padding: 40px 20px 180px 1rem;
 	min-height: 100vh;
 	box-sizing: border-box;
 	position: relative;
@@ -1086,17 +1096,18 @@ img[src*="instagram"]:hover {
 	position: relative;
 	z-index: 2;
 	display: flex;
-	justify-content: space-between;
+	gap: 10rem;
+	justify-content: flex-end;
 	width: 100%;
 	align-items: center;
 	flex: 1;
 }
 
 .artist img {
-	width: 45%;
+	width: 35%;
 	height: auto;
 	object-fit: cover;
-	max-height: 70vh;
+	max-height: 55vh;
 }
 
 .artist .bio {
@@ -1115,13 +1126,21 @@ img[src*="instagram"]:hover {
 	text-decoration: none;
 	display: inline-flex;
 	align-items: center;
-	gap: 8px;
+	line-height: 20px;
+	padding: 4px 8px;
+	border-radius: 20px;
+	transition: opacity 0.3s ease;
+}
+
+.artist .bio a:hover {
+	opacity: 0.7;
 }
 
 .artist .bio a img {
 	width: 20px;
 	height: 20px;
 	vertical-align: middle;
+	transform: translateY(2px);
 }
 
 /* === Button in history (O's Garden button) === */
@@ -1548,8 +1567,10 @@ h1 {
 
 /* Section wrapper */
 .collection-section {
- padding: 60px 20px;
- background: url('../images/background-texture.png') center/cover no-repeat;
+ padding: 20px 20px 60px 20px;
+ color: #000000;
+ background: none;
+ margin-bottom: 0;
 }
 
 /* Title */
@@ -1605,14 +1626,14 @@ h1 {
  font-size: 16px;
  text-align: center;
  max-width: 800px;
- margin: 0 auto;
+ margin: 100px auto;
  line-height: 1.6;
 }
 
 /* Mobile tweaks */
 @media (max-width: 768px) {
  .collection-section {
-   padding: 40px 16px;
+   padding: 16px 16px 40px 16px;
  }
  .collection-title {
    font-size: 32px;
@@ -1637,4 +1658,57 @@ h1 {
 .event .text h4,
 .event .text p {
 	text-align: left;
+}
+
+/* Collection background image */
+.collection-bg {
+    display: block;
+    width: 100%;
+    height: auto;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+/* Sticky footer */
+html {
+    height: 100%;
+}
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+main {
+    flex: 1 0 auto;
+}
+
+/* pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 40px 0;
+    gap: 12px;
+}
+.pagination button {
+    background-color: #154521;
+    border: 1px solid #F1F3F4;
+    color: #F1F3F4;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+}
+.pagination button:hover:not(:disabled) {
+    background-color: #3A7F4C;
+    color: #F1F3F4;
+}
+.pagination button:disabled {
+    background-color: #F1F3F4;
+    color: #0A2200;
+    border-color: #F1F3F4;
+    cursor: default;
 }
