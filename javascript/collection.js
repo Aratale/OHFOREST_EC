@@ -54,6 +54,7 @@ document.addEventListener('DOMContentLoaded', function() {
             button.addEventListener('click', function() {
                 currentPage = i;
                 renderPage(currentPage);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             });
             paginationEl.appendChild(button);
         }
