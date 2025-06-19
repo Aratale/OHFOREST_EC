@@ -29,11 +29,11 @@
         
         <!-- JavaScript -->
         <script src="javascript/javascript.js"></script>
-        <!-- /JavaScript -->
+        <script src="javascript/information.js"></script>
     </head>
-    <body>
+    <body class="ohforest-page">
         <!----- header ----->
-        <header class="header">
+        <header class="header header--ohforest">
             <button class="hamburger" id="hamburger" aria-label="メニュー">
                 <span class="hamburger__line"></span>
                 <span class="hamburger__line"></span>
@@ -60,7 +60,7 @@
                     <a href="aboutus.html" class="side-menu__link">About us</a>
                 </li>
                 <li class="side-menu__item">
-                    <a href="#information" class="side-menu__link">Information</a>
+                    <a href="information.html" class="side-menu__link">Information</a>
                 </li>
                 <li class="side-menu__item">
                     <a href="#brand" class="side-menu__link">Brand</a>
@@ -77,7 +77,7 @@
 
         <main>
             <!----- first_view section ----->
-            <section class="first_view">
+            <section class="first_view first_view--ohforest">
                 <div class="hero-visual">
                     <img src="images/hero.png" alt="OHFOREST Hero Image" class="main-visual__image">
                     <img src="images/of_logo_wt.png" alt="OHFOREST Logo" class="hero__logo">
@@ -91,9 +91,8 @@
                 <article>
                     <div class="discription__content">
                         <section>
-                            <p style="font-size: 40px;">ようこそ、OHFORESTの世界へ。</p> 
-                            <p style="font-size: 24px;">Seed of Love──</p>                            
-                            <p style="font-size: 24px;">あなたの心に、森からの贈り物を</p>
+                            <h1>ようこそ、OHFORESTの世界へ。</h1>
+                            <p style="font-size: 24px; margin-bottom: 50px;">Seed of Love──<br>あなたの心に、森からの贈り物を。</p>
                             <p style="font-size: 20px;">豊かな地球の、豊かな仲間たちが、</p>
                             <p style="font-size: 20px;">天然石自然派ジュエリーを通して、</p>
                             <p style="font-size: 20px;">あなたの日常を彩ります。</p>
@@ -136,40 +135,10 @@
             <section id="information" class="information">
                 <div class="information__container">
                     <h1 class="information__title">Information</h1>
-                    <ul class="information__list">
-                        <li class="information__item">
-                            <a href="#" class="information__link">
-                                <div class="information__content">
-                                    <img src="images/info1.png" alt="Information 1">
-                                    <p>【O's garden】<br>
-                                    '25 Spring Collection<br>
-                                    先行販売開始しました。</p>
-                                </div>
-                            </a>
-                        </li>
-                        <li class="information__item">
-                            <a href="#" class="information__link">
-                                <div class="information__content">
-                                    <img src="images/info2.png" alt="Information 2">
-                                    <p>【O's garden】<br>
-                                    ローズちゃまシリーズ<br>
-                                    新作が登場いたしました。</p>
-                                </div>
-                            </a>
-                        </li>
-                        <li class="information__item">
-                            <a href="#" class="information__link">
-                                <div class="information__content">
-                                    <img src="images/info3.png" alt="Information 3">
-                                    <p>【OHFOREST】<br>
-                                    2025年6月4日〜10日<br>
-                                    神戸大丸<br>
-                                    イベントスペースA</p>
-                                </div>
-                            </a>
-                        </li>
+                    <ul class="information__list" id="ohforest-information-list">
+                        <!-- JavaScriptで動的に生成 -->
                     </ul>
-                    <a href="#news" class="information__news-link">ニュース一覧</a>
+                    <a href="information.html" class="information__news-link">ニュース一覧</a>
                 </div>
             </section>
             <!----- /information section ----->
@@ -200,9 +169,9 @@
                             <a href="#os_garden" class="footer__link"><img src="images/osg_logo_wt.png" alt="O's garden" height="100"></a>
                         </div>
                         <div class="footer__links">
-                            <a href="aboutus.html" class="footer__link">About us</a><br>
-                            <a href="collection.html" class="footer__link">ECページ</a><br>
-                            <a href="information.html" class="footer__link">Rings</a>
+                            <a href="osg_aboutus.html" class="footer__link">About us</a><br>
+                            <a href="osg_collection.html" class="footer__link">ECページ</a><br>
+                            <a href="osg_rings.html" class="footer__link">Rings</a>
                         </div>
                     </div>
                     <div class="footer__social-links">
@@ -222,5 +191,40 @@
             <p class="footer__copyright">©2025 OHFOREST</p>
         </footer>
         <!----- /footer ----->
+        <script>
+        // information.jsのデータを利用
+        document.addEventListener('DOMContentLoaded', function() {
+          if (!window.informationData) return;
+          const list = document.getElementById('ohforest-information-list');
+          if (!list) return;
+          list.innerHTML = '';
+          const items = window.informationData.slice(0, 3);
+          items.forEach(function(info, idx) {
+            // brand, titleがなければ空文字
+            const brand = info.brand ? `【${info.brand}】` : '';
+            const title = info.title ? info.title : '';
+            // imgがなければダミー画像
+            const img = info.img ? info.img : 'images/info1.png';
+            // HTML構造は既存と同じ
+            const li = document.createElement('li');
+            li.className = 'information__item';
+            li.innerHTML = `
+              <a href="#" class="information__link">
+                <div class="information__content">
+                  <img src="${img}" alt="${brand} ${title}">
+                  <p class="information__brand">${brand}</p>
+                  <p class="information__title">${title}</p>
+                </div>
+              </a>
+            `;
+            // クリックでinformation.html?info=idxに遷移
+            li.querySelector('.information__link').addEventListener('click', function(e) {
+              e.preventDefault();
+              window.location.href = `information.html?info=${idx}`;
+            });
+            list.appendChild(li);
+          });
+        });
+        </script>
     </body>
 </html>

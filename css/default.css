@@ -1,13 +1,23 @@
 /* body */
 body {
 	background-color: #0A2200;
-	color: #FFFFFF;
+	color: #000000;
 	font-family: 'Zen Old Mincho', serif;
-	font-size: 24px;
+	font-size: 20px;
 	margin: 0;
-	padding: 0;
+	padding: 80px 0 0 0;
 	overflow-x: hidden;
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
 }
+
+h1 {
+	font-size: 40px;
+	margin-bottom: 40px;
+}
+
+
 /* /body */
 
 
@@ -21,11 +31,15 @@ body {
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	z-index: 10;
+	z-index: 100;
 	transition: background-color 0.3s ease;
+	background-color: #071800;
 }
 
-.header.scrolled {
+body.ohforest-page .header {
+	background-color: transparent;
+}
+body.ohforest-page .header.scrolled {
 	background-color: #071800;
 }
 
@@ -303,7 +317,7 @@ body.menu-open main {
 }
 
 .first_view.other-page {
-	padding-top: 80px;
+	padding-top: 120px;
 	box-sizing: border-box;
 }
 
@@ -313,6 +327,7 @@ body.menu-open main {
 	flex-direction: column;
 	align-items: center;
 	min-height: 100vh;
+	margin-top: 0 !important;
 	transform: translateY(-100px);
 }
 
@@ -675,6 +690,15 @@ img[src*="instagram"]:hover {
 	background-color: #F1F3F4;
 	color: #0A2200;
 }
+
+body.ohforest-page .information__list,
+body.ohforest-page .information__list * {
+  color: #000000 !important;
+}
+
+body.ohforest-page .information__brand {
+  margin-bottom: 0.5rem;
+}
 /* /information */
 
 /* products */
@@ -892,10 +916,8 @@ img[src*="instagram"]:hover {
 }
 
 .footer__copyright {
-	position: absolute;
-	bottom: 0;
-	left: 0;
-	width: 100%;
+	position: static;
+	margin-top: 40px;
 	text-align: center;
 	padding: 20px 0;
 	font-size: 16px;
@@ -991,7 +1013,7 @@ img[src*="instagram"]:hover {
 	height: 100%;
 	width: auto;
 	z-index: 1;
-  }
+}
   
   .event {
 	display: flex;
@@ -999,8 +1021,10 @@ img[src*="instagram"]:hover {
 	justify-content: space-between;
 	margin-bottom: 40px;
 	position: relative;
-	z-index: 2;
-	padding: 0 30px;
+	z-index: 5;
+	padding: 0;
+	min-height: 400px;
+	width: 100%;
 }
 
 .event:nth-child(odd) {
@@ -1015,11 +1039,17 @@ img[src*="instagram"]:hover {
 	width: 40%;
 	height: auto;
 	object-fit: cover;
+	position: relative;
+	z-index: 15;
 }
 
 .event .text {
 	width: 50%;
 	padding: 15px;
+	position: relative;
+	z-index: 15;
+	background-color: rgba(10, 34, 0, 0.8);
+	border-radius: 8px;
 }
 
 .event .text h3 {
@@ -1037,35 +1067,59 @@ img[src*="instagram"]:hover {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	max-width: 1200px;
+	width: 100%;
 	margin: 0 auto;
-	padding: 60px 20px 180px;
+	padding: 40px 20px 180px 1rem;
 	min-height: 100vh;
 	box-sizing: border-box;
+	position: relative;
+	background-image: url('../images/artist_bg.png');
+	background-position: center;
+	background-size: cover;
+	background-repeat: no-repeat;
+	background-color: #0A2200;
 }
+
+/* .artist::after {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: rgba(10, 34, 0, 0.3);
+	z-index: 1;
+} */
 
 .artist h1 {
 	text-align: center;
 	width: 100%;
-	margin-bottom: 40px;
+	margin-bottom: 60px;
 	position: relative;
 	left: 50%;
 	transform: translateX(-50%);
+	background-color: transparent;
+	padding: 20px 0;
+	z-index: 2;
+	/* box-shadow: 0 0 20px rgba(10, 34, 0, 0.5); */
 }
 
 .artist-content {
+	position: relative;
+	z-index: 2;
 	display: flex;
-	justify-content: space-between;
+	gap: 10rem;
+	justify-content: flex-end;
 	width: 100%;
 	align-items: center;
 	flex: 1;
 }
 
 .artist img {
-	width: 45%;
+	width: 35%;
 	height: auto;
 	object-fit: cover;
-	max-height: 70vh;
+	max-height: 55vh;
 }
 
 .artist .bio {
@@ -1081,7 +1135,24 @@ img[src*="instagram"]:hover {
 
 .artist .bio a {
 	color: #F1F3F4;
-	text-decoration: underline;
+	text-decoration: none;
+	display: inline-flex;
+	align-items: center;
+	line-height: 20px;
+	padding: 4px 8px;
+	border-radius: 20px;
+	transition: opacity 0.3s ease;
+}
+
+.artist .bio a:hover {
+	opacity: 0.7;
+}
+
+.artist .bio a img {
+	width: 20px;
+	height: 20px;
+	vertical-align: middle;
+	transform: translateY(2px);
 }
 
 /* === Button in history (O's Garden button) === */
@@ -1190,31 +1261,84 @@ img[src*="instagram"]:hover {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	margin-bottom: 60px;
+	margin-bottom: 80px;
 	position: relative;
-	z-index: 2;
-	padding: 0 50px;
+	z-index: 10;
+	padding: 0;
+	min-height: 400px;
+	width: 100%;
 }
 
 .event:nth-child(odd) {
 	flex-direction: row-reverse;
+	justify-content: flex-end;
+}
+
+.event:nth-child(odd) .text {
+	margin-right: 0;
+	margin-left: auto;
+	position: absolute;
+	right: 0;
+}
+
+.event:nth-child(odd) img {
+	margin-left: 0;
+	margin-right: auto;
+	position: absolute;
+	left: 50px;
 }
 
 .event:nth-child(even) {
 	flex-direction: row;
+	justify-content: flex-start;
+}
+
+.event:nth-child(even) .text {
+	margin-left: 0;
+	margin-right: auto;
+	position: absolute;
+	left: 0;
+}
+
+.event:nth-child(even) img {
+	margin-right: 0;
+	margin-left: auto;
+	position: absolute;
+	right: 50px;
 }
 
 .event img {
 	width: 40%;
-	max-width: 480px;
+	max-width: 400px;
 	height: auto;
 	border-radius: 12px;
 	box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+	position: relative;
+	z-index: 15;
 }
 
 .event .text {
-	width: 60%;
+	width: 45%;
 	text-align: left;
+	position: relative;
+	z-index: 15;
+	background-color: rgba(10, 34, 0, 0.8);
+	padding: 20px;
+	border-radius: 8px;
+}
+
+.event:nth-child(even) .text {
+	margin-left: 0;
+	margin-right: auto;
+	position: absolute;
+	left: 0px;
+}
+
+.event:nth-child(odd) .text {
+	margin-right: 0;
+	margin-left: auto;
+	position: absolute;
+	right: 0px;
 }
 
 .event .text h3 {
@@ -1234,7 +1358,8 @@ img[src*="instagram"]:hover {
 /* ボタン画像（O's Gardenリンク） */
 .event .button img {
 	width: 200px;
-	margin-top: 1.5rem;
+	display: block;
+	margin: 1.5rem auto 0;
 	transition: transform 0.3s ease;
 }
 
@@ -1454,77 +1579,654 @@ h1 {
 
 /* Section wrapper */
 .collection-section {
-	padding: 60px 20px;
-	background: url('../images/background-texture.png') center/cover no-repeat;
-  }
-  
-  /* Title */
-  .collection-title {
-	font-family: var(--font-family-kaisei-harunoumi);
-	font-size: 40px;
-	color: var(--text-black);
+ padding: 20px 20px 60px 20px;
+ color: #000000;
+ background: none;
+ margin-bottom: 0;
+}
+
+/* Title */
+.collection-title {
+ font-family: var(--font-family-kaisei-harunoumi);
+ font-size: 40px;
+ color: var(--text-black);
+ text-align: center;
+ margin-bottom: 40px;
+}
+
+/* Responsive grid for items */
+.collection-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+ gap: 40px;
+ max-width: 1200px;
+ margin: 0 auto 40px;
+}
+
+/* Individual item */
+.collection-item {
+ text-align: center;
+}
+.collection-item img {
+ width: 100%;
+ height: auto;
+ border-radius: 4px;
+}
+.ring-name {
+ font-family: var(--font-family-kaisei-harunoumi);
+ font-size: 24px;
+ margin: 16px 0 8px;
+}
+.ring-price {
+ font-family: var(--font-family-zen-old-mincho);
+ font-size: 16px;
+ letter-spacing: 2px;
+ margin: 0;
+}
+
+/* Divider line between grid and note */
+.collection-divider {
+ border: none;
+ border-top: 1px solid rgba(0, 0, 0, 0.2);
+ margin: 40px auto;
+ max-width: 1200px;
+}
+
+/* Note below items */
+.collection-note {
+ font-family: var(--font-family-zen-old-mincho);
+ font-size: 16px;
+ text-align: center;
+ max-width: 800px;
+ margin: 100px auto;
+ line-height: 1.6;
+}
+
+/* Mobile tweaks */
+@media (max-width: 768px) {
+ .collection-section {
+   padding: 16px 16px 40px 16px;
+ }
+ .collection-title {
+   font-size: 32px;
+   margin-bottom: 24px;
+ }
+ .collection-grid {
+   gap: 24px;
+ }
+}
+
+/* テキスト内のボタンを中央に配置 */
+.event .text .button {
+	display: inline-block;
+	margin-top: 1.5rem;
+}
+
+/* テキスト内を中央寄せ */
+.event .text {
 	text-align: center;
-	margin-bottom: 40px;
+}
+.event .text h3,
+.event .text h4,
+.event .text p {
+	text-align: left;
+}
+
+/* Collection background image */
+.collection-bg {
+    display: block;
+    width: 100%;
+    height: auto;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+/* Sticky footer */
+html {
+    height: 100%;
+}
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+main {
+    flex: 1 0 auto;
+}
+
+/* pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 40px 0 12rem 0;
+    gap: 12px;
+}
+.pagination button {
+    background-color: #154521;
+    border: 1px solid #F1F3F4;
+    color: #F1F3F4;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+}
+.pagination button:hover:not(:disabled) {
+    background-color: #3A7F4C;
+    color: #F1F3F4;
+}
+.pagination button:disabled {
+    background-color: #F1F3F4;
+    color: #0A2200;
+    border-color: #F1F3F4;
+    cursor: default;
+}
+
+/* Information Page Styles */
+.page-title {
+    text-align: center;
+    font-family: 'Zen Old Mincho', serif;
+    font-size: 2.5rem;
+    margin: 4rem 0;
+    color: #333;
+}
+
+.tab-container {
+    max-width: 1200px;
+    margin: 0 auto 80px auto;
+    padding: 0 20px;
+}
+
+.tab-nav {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.tab-button {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 1rem;
+    padding: 0.5rem 1.5rem;
+    border: none;
+    background: none;
+    color: #666;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.tab-button.active {
+    color: #000;
+    font-weight: bold;
+    border-bottom: 2px solid #000;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 3rem;
+    margin-bottom: 4rem;
+}
+
+.info-item {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+    color: #000000;
+}
+
+.info-item:hover {
+    transform: translateY(-5px);
+}
+
+.info-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.info-content {
+    padding: 1.5rem;
+}
+
+.info-content h3 {
+    font-family: 'Zen Old Mincho', serif;
+    font-size: 1.2rem;
+    margin: 0 0 0.5rem;
+}
+
+.info-subtitle {
+    font-size: 0.9rem;
+    color: #666;
+    margin: 0 0 0.5rem;
+}
+
+.info-date, .info-location {
+    font-size: 0.8rem;
+    color: #888;
+    margin: 0 0 0.3rem;
+}
+
+.info-description {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 1rem 0 0;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 2rem;
+        margin: 3rem 0;
+    }
+
+    .tab-nav {
+        gap: 1rem;
+    }
+
+    .tab-button {
+        font-size: 0.9rem;
+        padding: 0.5rem 1rem;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .tab-container {
+        margin: 0 auto 48px auto;
+    }
+
+    .pagination {
+        margin: 32px 0 6rem 0;
+    }
+}
+
+/* === OHFOREST.html専用 === */
+body.ohforest-page {
+    padding-top: 0 !important;
+}
+
+.header--ohforest {
+    background: transparent;
+    height: 80px;
+    z-index: 100;
+}
+
+.first_view--ohforest {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    width: 100vw;
+    height: 100vh;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+}
+
+.first_view--ohforest .hero-visual {
+    width: 100vw;
+    height: 100vh;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.first_view--ohforest .main-visual__image {
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    margin-top: 0 !important;
+    display: block;
+}
+
+/* OHFOREST.html のみ main の z-index を上げる */
+body.ohforest-page main {
+    z-index: 2;
+}
+
+@media (max-width: 768px) {
+    .first_view--ohforest,
+    .first_view--ohforest .hero-visual {
+        width: 100vw;
+        height: 100vh;
+        min-height: 100vh;
+    }
+    .first_view--ohforest .main-visual__image {
+        width: 100vw;
+        height: 100vh;
+    }
+}
+
+/* 全フォントをZen Old Minchoに統一 */
+body, body * {
+    font-family: 'Zen Old Mincho', serif !important;
+}
+
+/* 全テキストを白（#FFFFFF）に設定 */
+body, body * {
+    color: #FFFFFF !important;
+}
+
+/* collection.html の main テキストを黒（#000000）に設定 */
+body.collection-page main, body.collection-page main * {
+    color: #000000 !important;
+}
+
+/* collection.html の pagination ボタン文字色を元に戻す */
+body.collection-page .pagination button { color: #F1F3F4 !important; }
+body.collection-page .pagination button:hover:not(:disabled) { color: #F1F3F4 !important; }
+body.collection-page .pagination button:disabled { color: #0A2200 !important; }
+
+.info-item,
+.info-item *,
+.info-content,
+.info-content h3,
+.info-subtitle,
+.info-date,
+.info-location,
+.info-description {
+    color: #000000 !important;
+}
+
+.info-popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    overflow-y: auto;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+.info-popup-overlay.active {
+    display: flex;
+    opacity: 1;
+    pointer-events: auto;
+}
+.info-popup {
+    background-color: #FFFFFF;
+    padding: 40px;
+    border-radius: 10px;
+    width: 95vw;
+    max-width: 1200px;
+    max-height: 95vh;
+    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    overflow: hidden;
+    transform: scale(0.96);
+    opacity: 0;
+    transition: opacity 0.4s cubic-bezier(0.4,0,0.2,1), transform 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+.info-popup-overlay.active .info-popup {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.info-popup .popup-image img {
+    width: 100%;
+    max-width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    display: block;
+    border-radius: 8px;
+}
+
+.info-popup .popup-content {
+    color: #000000;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    text-align: left;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.info-popup .info-date {
+    color: #666666;
+    margin-bottom: 16px;
+    font-size: 14px;
+    order: 1;
+    display: block;
+}
+
+.info-popup .info-brand {
+    font-size: 22px;
+    margin-bottom: 10px;
+    order: 2;
+    display: block;
+    color: #000000 !important;
+}
+
+.info-popup .info-title {
+    font-size: 18px;
+    margin-bottom: 10px;
+    order: 3;
+    display: block;
+    color: #000000 !important;
+}
+
+.info-popup .info-headline {
+    font-weight: bold;
+    margin-bottom: 16px;
+    order: 4;
+    display: block;
+    color: #000000 !important;
+}
+
+.info-popup .info-description {
+    line-height: 1.7;
+    order: 5;
+    display: block;
+    max-width: 100%;
+    word-break: break-word;
+}
+
+/* PCでの表示時、テキストエリアの幅を制限して読みやすく */
+@media (min-width: 769px) and (orientation: landscape) {
+    .info-popup .popup-content {
+        padding: 20px 40px;
+    }
+    
+    .info-popup .info-description {
+        max-width: 90%;
+    }
+}
+
+/* スマートフォン・タブレットでの表示時の調整 */
+@media (max-width: 768px), (orientation: portrait) {
+    .info-popup .popup-content {
+        padding: 0 15px;
+    }
+}
+
+/* ポップアップ表示時のスクロールロック */
+body.popup-scroll-lock {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* ハンバーガーメニュー表示時のスクロール制御は維持 */
+body.menu-open {
+    overflow: hidden;
+}
+
+.info-popup-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    z-index: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.info-popup-close::before,
+.info-popup-close::after {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 14px;
+    width: 16px;
+    height: 2.5px;
+    background-color: #000000;
+    border-radius: 2px;
+}
+
+.info-popup-close::before {
+    transform: rotate(45deg);
+}
+
+.info-popup-close::after {
+    transform: rotate(-45deg);
+}
+
+.info-popup-close span {
+    display: none;
+}
+
+body.popup-scroll-lock .info-popup {
+    max-width: 68vw !important;
+    width: 68vw !important;
+    display: flex !important;
+    flex-direction: row !important;
+}
+body.popup-scroll-lock .popup-image {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+body.popup-scroll-lock .popup-image img {
+    width: 100% !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: 60vh !important;
+    object-fit: contain !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+    border-radius: 8px !important;
+}
+body.popup-scroll-lock .info-popup .popup-content {
+    max-width: 28vw !important;
+    flex: 1 1 28vw !important;
+    width: 100% !important;
+    padding-right: 0 !important;
+    margin: 0 auto !important;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+body.popup-scroll-lock .info-popup .info-date {
+    color: #86918E !important;
+    font-size: 20px !important;
+}
+
+body.popup-scroll-lock .info-popup .info-brand {
+    font-size: 32px !important;
+}
+body.popup-scroll-lock .info-popup .info-title,
+body.popup-scroll-lock .info-popup .info-headline {
+    font-size: 24px !important;
+}
+body.popup-scroll-lock .info-popup .info-description {
+    font-size: 16px !important;
+}
+
+@media (min-width: 769px) and (orientation: landscape) {
+  body.popup-scroll-lock .info-popup .popup-content {
+    max-width: 98% !important;
+    width: 98% !important;
+    padding-right: 0 !important;
+    margin: 0 auto !important;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
   }
-  
-  /* Responsive grid for items */
-  .collection-grid {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-	gap: 40px;
-	max-width: 1200px;
-	margin: 0 auto 40px;
-  }
-  
-  /* Individual item */
-  .collection-item {
-	text-align: center;
-  }
-  .collection-item img {
-	width: 100%;
-	height: auto;
-	border-radius: 4px;
-  }
-  .ring-name {
-	font-family: var(--font-family-kaisei-harunoumi);
-	font-size: 24px;
-	margin: 16px 0 8px;
-  }
-  .ring-price {
-	font-family: var(--font-family-zen-old-mincho);
-	font-size: 16px;
-	letter-spacing: 2px;
-	margin: 0;
-  }
-  
-  /* Divider line between grid and note */
-  .collection-divider {
-	border: none;
-	border-top: 1px solid rgba(0, 0, 0, 0.2);
-	margin: 40px auto;
-	max-width: 1200px;
-  }
-  
-  /* Note below items */
-  .collection-note {
-	font-family: var(--font-family-zen-old-mincho);
-	font-size: 16px;
-	text-align: center;
-	max-width: 800px;
-	margin: 0 auto;
-	line-height: 1.6;
-  }
-  
-  /* Mobile tweaks */
-  @media (max-width: 768px) {
-	.collection-section {
-	  padding: 40px 16px;
-	}
-	.collection-title {
-	  font-size: 32px;
-	  margin-bottom: 24px;
-	}
-	.collection-grid {
-	  gap: 24px;
-	}
-  }
+}
+
+/* aboutus.htmlなどohforest.html以外のページでheader直下の隙間を消す */
+body:not(.ohforest-page) .first_view.other-page {
+    padding-top: 0 !important;
+}
+body:not(.ohforest-page) .first_view.other-page .hero-visual {
+    transform: none !important;
+}
+
+/* informationリストのテキスト中央揃え・フォントサイズ調整 */
+.info-item .info-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+.info-item .info-date {
+    text-align: left;
+    align-self: flex-start;
+}
+.info-item .info-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+.info-item .info-title {
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+}
+.info-item .info-headline {
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+}
+
+/* information.html の pagination 選択中ページ番号の色 */
+body:not(.collection-page) .pagination button.selected {
+  color: #000000 !important;
+  background-color: #F1F3F4 !important;
+  border-color: #F1F3F4 !important;
+}

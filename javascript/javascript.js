@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const header = document.querySelector('.header');
     const mainVisual = document.querySelector('.main-visual__image');
     const isOhforestPage = window.location.pathname.includes('ohforest.html');
+    const body = document.body;
 
     function toggleMenu() {
         hamburger.classList.toggle('active');
@@ -58,7 +59,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function handleScroll() {
         if (mainVisual && isOhforestPage) {
             const mainVisualBottom = mainVisual.getBoundingClientRect().bottom;
-            const triggerPoint = window.innerHeight * 0.13; // 画面の13%の位置でトリガー
+            const triggerPoint = window.innerHeight * 0.6; // 画面の60%の位置でトリガー
             if (mainVisualBottom < triggerPoint) {
                 header.classList.add('scrolled');
             } else {
@@ -74,4 +75,70 @@ document.addEventListener('DOMContentLoaded', function() {
 
     window.addEventListener('scroll', handleScroll);
     window.addEventListener('resize', handleScroll);
+
+    // Information page tab functionality
+    const tabButtons = document.querySelectorAll('.tab-button');
+    const infoItems = document.querySelectorAll('.info-item');
+
+    tabButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            // Remove active class from all buttons
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            // Add active class to clicked button
+            button.classList.add('active');
+
+            const tabCategory = button.dataset.tab;
+
+            // Show/hide info items based on category
+            infoItems.forEach(item => {
+                if (tabCategory === 'all' || item.dataset.category === tabCategory) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    });
+
+    // ヘッダーロゴクリックでトップ or 遷移
+    const headerLogo = document.querySelector('.header__logo');
+    if (headerLogo) {
+        headerLogo.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (isOhforestPage) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                window.location.href = 'ohforest.html';
+            }
+        });
+        // imgにも同じ挙動
+        const logoImg = headerLogo.querySelector('img');
+        if (logoImg) {
+            logoImg.style.cursor = 'pointer';
+            logoImg.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (isOhforestPage) {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    window.location.href = 'ohforest.html';
+                }
+            });
+        }
+    }
+
+    // productsセクション画像クリックでページ遷移（.product-item全体に付与）
+    const ohforestItem = document.getElementById('ohforest');
+    if (ohforestItem) {
+        ohforestItem.style.cursor = 'pointer';
+        ohforestItem.addEventListener('click', function() {
+            window.location.href = 'collection.html';
+        });
+    }
+    const osgardenItem = document.getElementById('os_garden');
+    if (osgardenItem) {
+        osgardenItem.style.cursor = 'pointer';
+        osgardenItem.addEventListener('click', function() {
+            window.location.href = 'osg_collection.html';
+        });
+    }
 }); 
