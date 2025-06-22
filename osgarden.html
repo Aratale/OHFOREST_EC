@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="utf-8">
+        <title>O's Garden</title>
+       
+        <!-- meta -->
+        <meta name="description" content="ようこそ、OHFORESTの世界へ。Seed of Love──あなたの心に、森からの贈り物を。豊かな地球の、豊かな仲間たちが、天然石自然派ジュエリーを通して、あなたの日常を彩ります。さあ、今わたしたちと一緒に。" />
+        <meta name="keywords" content="OHFOREST, ohforest" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="OHFOREST" />
+        <meta property="og:description" content="ようこそ、OHFORESTの世界へ。Seed of Love──あなたの心に、森からの贈り物を。豊かな地球の、豊かな仲間たちが、天然石自然派ジュエリーを通して、あなたの日常を彩ります。さあ、今わたしたちと一緒に。" />
+        <meta property="og:url" content="https://www.ohforest.com/" />
+        <meta property="og:image" content="https://www.ohforest.com/img/ogp.jpg" />
+        <meta name="robots" content="noindex,nofollow" />
+       
+        <!-- link -->
+        <link rel="icon" href="/favicon.ico" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+       
+        <!-- Zen Old Mincho font -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Monomaniac+One&family=Noto+Sans+JP:wght@100..900&family=Noto+Serif+JP:wght@200..900&family=Zen+Maru+Gothic:wght@500&family=Zen+Old+Mincho&display=swap" rel="stylesheet">
+        
+        <!-- css-->
+        <link rel="stylesheet" href="css/default.css" />
+        
+        <!-- JavaScript -->
+        <script src="javascript/javascript.js"></script>
+        <script src="javascript/information.js"></script>
+        <script src="javascript/osg_collection.js"></script>
+    </head>
+    <body class="osgarden-page">
+        <!----- header ----->
+        <header class="header header--osgarden">
+            <button class="hamburger" id="hamburger" aria-label="メニュー">
+                <span class="hamburger__line"></span>
+                <span class="hamburger__line"></span>
+                <span class="hamburger__line"></span>
+            </button>
+            <h1 class="header__logo">
+                <a href="osgarden.html">
+                    <img src="images/osg_logo_wt.png" alt="O's Garden">
+                </a>
+            </h1>
+        </header>
+
+        <nav class="side-menu" id="side-menu" aria-label="メインナビゲーション">
+            <button class="close-button" id="close-button" aria-label="メニューを閉じる">
+                <span class="close-button__line"></span>
+                <span class="close-button__line"></span>
+            </button>
+            <ul class="side-menu__list">
+                <li class="side-menu__item">
+                    <a href="ohforest.html" class="side-menu__link">OHFOREST</a>
+                </li>
+                <li class="side-menu__item">
+                    <a href="osg_aboutus.html" class="side-menu__link">About us</a>
+                </li>
+                <li class="side-menu__item">
+                    <a href="osg_collection.html" class="side-menu__link">Collection</a>
+                </li>
+                <li class="side-menu__item">
+                    <a href="osg_collection.html?category=rings" class="side-menu__link">Rings</a>
+                </li>
+                <li class="side-menu__item">
+                    <a href="osg_collection.html?category=necklaces" class="side-menu__link">Necklaces</a>
+                </li>
+                <li class="side-menu__item">
+                    <a href="osg_collection.html?category=earrings" class="side-menu__link">Earrings</a> 
+                </li>
+                <li class="side-menu__item">
+                    <a href="osg_collection.html?category=pierces" class="side-menu__link">Pierced earrings</a>
+                </li>
+                <li class="side-menu__item">
+                    <a href="mailto:mail@ohforest.com" class="side-menu__link">お問い合わせ</a>
+                </li>
+                <a href="https://www.instagram.com/ohforest_official"><img src="images/instagram.png" alt="Instagram"></a>
+            </ul>
+        </nav>
+
+        <div class="overlay" id="overlay" aria-hidden="true"></div>
+        <!----- /header ----->
+
+        <main>
+            <!----- first_view section ----->
+            <section class="first_view first_view--osgarden">
+                <div class="hero-visual">
+                    <img src="images/osg_hero.png" alt="OHFOREST Hero Image" class="main-visual__image">
+                    <img src="images/osg_logo_wt.png" alt="OHFOREST Logo" class="hero__logo">
+                </div>
+            </section>
+            <!----- /first_view section ----->
+
+            <!----- recommend section ----->
+            <section id="recommend" class="recommend">
+                <div class="recommend__container">
+                    <h1 class="recommend__title">Recommend</h1>
+                    <ul class="recommend__list" id="osgarden-recommend-list">
+                        <!-- JavaScriptで動的に生成 -->
+                    </ul>
+                </div>
+            </section>
+            <!----- /recommend section ----->
+
+            <!----- category section ----->
+            <section id="category" class="category">
+                <h1 class="category__title">Category</h1>
+                <div class="category__grid">
+                    <div class="category__item">
+                        <a href="osg_collection.html?category=rings">
+                            <div class="image-container">
+                                <img src="images/sun&moon.png" alt="Rings">
+                                <div class="item-overlay"></div>
+                            </div>
+                            <p>Rings</p>
+                        </a>
+                    </div>
+                    <div class="category__item">
+                        <a href="osg_collection.html?category=earrings">
+                            <div class="image-container">
+                                <img src="images/yamori.png" alt="Earrings">
+                                <div class="item-overlay"></div>
+                            </div>
+                            <p>Earrings</p>
+                        </a>
+                    </div>
+                    <div class="category__item">
+                        <a href="osg_collection.html?category=necklaces">
+                            <div class="image-container">
+                                <img src="images/sun&moon.png" alt="Necklaces">
+                                <div class="item-overlay"></div>
+                            </div>
+                            <p>Necklace</p>
+                        </a>
+                    </div>
+                    <div class="category__item">
+                        <a href="osg_collection.html?category=pierces">
+                            <div class="image-container">
+                                <img src="images/hapa.png" alt="Pierces">
+                                <div class="item-overlay"></div>
+                            </div>
+                            <p>Pierces</p>
+                        </a>
+                    </div>
+                </div>
+            </section>
+            <!----- /category section ----->
+
+            <!----- collection section ----->
+            <section id="collection" class="collection">
+                <h1 class="collection__title">Collection</h1>
+                <div class="collection__container">
+                    <div class="collection__item-wrapper">
+                        <a href="collection.html" class="image-container">
+                            <img class="collection__item-image" src="images/of_collection.png" alt="OHFOREST Collection Link">
+                            <div class="item-overlay"></div>
+                        </a>
+                        <a href="ohforest.html">
+                            <img class="collection__item-logo" src="images/of_logo.png" alt="OHFOREST Logo">
+                        </a>
+                    </div>
+                    <div class="collection__item-wrapper">
+                        <a href="osg_collection.html" class="image-container">
+                            <img class="collection__item-image" src="images/info1.png" alt="O's Garden Collection Link">
+                            <div class="item-overlay"></div>
+                        </a>
+                        <a href="osgarden.html">
+                            <img class="collection__item-logo" src="images/osg_logo.png" alt="O's Garden Logo">
+                        </a>
+                    </div>
+                </div>
+            </section>
+            <!----- /collection section ----->
+
+            
+
+        <!----- footer ----->
+        <footer class="footer">
+            <div class="footer__content">
+                <div class="ohforest_footer">
+                    <div class="footer-top-section">
+                        <div class="footer__logo">
+                            <a href="ohforest.html" class="footer__link"><img src="images/of_logo_wt.png" alt="OHFOREST" height="100"></a>
+                        </div>
+                        <div class="footer__links">
+                            <a href="aboutus.html" class="footer__link">About us</a><br>
+                            <a href="collection.html" class="footer__link">Collection</a><br>
+                            <a href="information.html" class="footer__link">Information</a>
+                        </div>
+                    </div>
+                    <div class="footer__social-links">
+                        <a href="https://www.instagram.com/ohforest_official"><span class="footer__social-icon-wrapper"><img src="images/instagram.png" alt="Instagram"></span><span>ohforest_story</span></a>
+                        <a href="mailto:leo.goro.2756@gmail.com"><span class="footer__social-icon-wrapper"><img src="images/mail.png" alt="Mail"></span><span>mail@ohforest.com</span></a>
+                    </div>
+                </div>
+                <div class="orsgarden_footer">
+                    <div class="footer-top-section">
+                        <div class="footer__logo">
+                            <a href="osgarden.html" class="footer__link"><img src="images/osg_logo_wt.png" alt="O's garden" height="100"></a>
+                        </div>
+                        <div class="footer__links">
+                            <a href="osg_aboutus.html" class="footer__link">About us</a><br>
+                            <a href="osg_collection.html" class="footer__link">ECページ</a><br>
+                            <a href="osg_rings.html" class="footer__link">Rings</a>
+                        </div>
+                    </div>
+                    <div class="footer__social-links">
+                        <a href="https://www.instagram.com/osgarden_official"><span class="footer__social-icon-wrapper"><img src="images/instagram.png" alt="Instagram"></span><span>O's_Garden</span></a>
+                        <a href="mailto:mail@ohforest.com"><span class="footer__social-icon-wrapper"><img src="images/mail.png" alt="Mail"></span><span>mail@ohforest.com</span></a>
+                    </div>
+                </div>
+                <div class="address_footer">
+                    <p>アトリエ<br>
+                    〒619-1127<br>
+                    京都府木津川市南加茂台6-12-1</p>
+                    <p>事務所<br>
+                    〒619-1127<br>
+                    京都府木津川市南加茂台6-12-1</p>
+                </div>
+            </div>
+            <p class="footer__copyright">©2025 OHFOREST</p>
+        </footer>
+        <!----- /footer ----->
+        <script>
+        // information.jsのデータを利用
+        document.addEventListener('DOMContentLoaded', function() {
+          if (!window.informationData) return;
+          const list = document.getElementById('ohforest-information-list');
+          if (!list) return;
+          list.innerHTML = '';
+          const items = window.informationData.slice(0, 3);
+          items.forEach(function(info, idx) {
+            // brand, titleがなければ空文字
+            const brand = info.brand ? `【${info.brand}】` : '';
+            const title = info.title ? info.title : '';
+            // imgがなければダミー画像
+            const img = info.img ? info.img : 'images/info1.png';
+            // HTML構造は既存と同じ
+            const li = document.createElement('li');
+            li.className = 'information__item';
+            li.innerHTML = `
+              <a href="#" class="information__link">
+                <div class="information__content">
+                  <img src="${img}" alt="${brand} ${title}">
+                  <p class="information__brand">${brand}</p>
+                  <p class="information__title">${title}</p>
+                </div>
+              </a>
+            `;
+            // クリックでinformation.html?info=idxに遷移
+            li.querySelector('.information__link').addEventListener('click', function(e) {
+              e.preventDefault();
+              window.location.href = `information.html?info=${idx}`;
+            });
+            list.appendChild(li);
+          });
+        });
+        </script>
+        <script>
+        // osg_collection.jsのデータを利用してrecommend sectionに商品を表示
+        document.addEventListener('DOMContentLoaded', function() {
+          // osg_collection.jsのitems配列にアクセスするため、グローバル変数として定義
+          if (typeof window.items === 'undefined') return;
+          const recommendList = document.getElementById('osgarden-recommend-list');
+          if (!recommendList) return;
+          recommendList.innerHTML = '';
+          // recommend: 'true'の商品のみをフィルタリング
+          const recommendItems = window.items.filter(item => item.recommend === 'true').slice(0, 3);
+          recommendItems.forEach(function(item, idx) {
+            const li = document.createElement('li');
+            li.className = 'recommend__item';
+            li.innerHTML = `
+              <a href="osg_product_detail.html?id=${item.id}" class="recommend__link">
+                <div class="recommend__image-container">
+                    <img src="${item.img}" alt="${item.name || ''}" class="recommend__image">
+                    <div class="item-overlay"></div>
+                </div>
+                <div class="recommend__text-content">
+                    <p class="recommend__price">${item.price || ''}</p>
+                    <p class="recommend__description">${item.discription || ''}</p>
+                </div>
+              </a>
+            `;
+            recommendList.appendChild(li);
+          });
+        });
+        </script>
+    </body>
+</html>

@@ -1,6 +1,5 @@
 /* body */
 body {
-	background-color: #0A2200;
 	color: #000000;
 	font-family: 'Zen Old Mincho', serif;
 	font-size: 20px;
@@ -13,10 +12,23 @@ body {
 }
 
 h1 {
-	font-size: 40px;
-	margin-bottom: 40px;
+	font-size: 40px !important;
+	margin-bottom: 0px;
 }
 
+h2 {
+	margin-bottom: 0px;
+}
+
+/* osg_collection.html専用のbody設定 */
+body.osgarden-page {
+	padding: 80px 0 0 0;
+}
+
+/* osg_collection.html専用のmain設定 */
+body.osgarden-page main {
+	padding-top: 0;
+}
 
 /* /body */
 
@@ -701,6 +713,201 @@ body.ohforest-page .information__brand {
 }
 /* /information */
 
+/* recommend */
+.recommend {
+	padding: 8rem 0;
+	background-color: #0A2200;
+	margin-bottom: 12rem;
+	margin: 0 2rem 12rem 2rem;
+}
+
+.recommend__container {
+	max-width: 1400px;
+	margin: 0 auto;
+	padding: 6rem 2rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.recommend__title {
+	font-size: 40px;
+	margin-bottom: 4rem;
+	text-align: center;
+	width: 100%;
+	color: #F1F3F4;
+}
+
+.recommend__list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 3rem;
+	justify-content: center;
+}
+
+.recommend__item {
+	width: 325px;
+	border: 1px solid #EAEAEA;
+	background-color: #FFFFFF;
+	transition: box-shadow 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.recommend__item:hover {
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.recommend__link {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.recommend__image-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.recommend__image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.recommend__image-container:hover .recommend__image {
+    transform: scale(1.05);
+}
+
+.recommend__image-container .item-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.recommend__image-container:hover .item-overlay {
+    opacity: 1;
+}
+
+.recommend__text-content {
+    padding: 1.8rem;
+    text-align: center;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #F9F9F9;
+}
+
+.recommend__price {
+	font-size: 1.1rem;
+    font-weight: bold;
+    margin: 0 0 0.8rem 0;
+    color: #333;
+}
+
+.recommend__description {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.recommend__more-link {
+	display: inline-block;
+	margin-top: 50px;
+	color: #0A2200;
+	text-decoration: none;
+	font-size: 16px;
+	padding: 1rem 4rem;
+	border: 1px solid #0A2200;
+	transition: all 0.3s ease;
+}
+
+.recommend__more-link:hover {
+	background-color: #0A2200;
+	color: #FFFFFF;
+}
+
+/* recommend section レスポンシブ対応 */
+@media (max-width: 1200px) {
+	.recommend__list {
+		flex-direction: column;
+		align-items: center;
+		gap: 2.5rem;
+	}
+	
+	.recommend__item {
+		width: 280px;
+		height: 380px;
+	}
+	
+	.recommend__link {
+		width: 263px;
+		height: 360px;
+	}
+}
+
+@media (max-width: 768px) {
+	.recommend {
+		padding: 6rem 0;
+		margin: 0 1rem 8rem 1rem;
+	}
+	
+	.recommend__container {
+		padding: 3rem 1rem;
+	}
+	
+	.recommend__title {
+		font-size: 32px;
+		margin-bottom: 3rem;
+	}
+	
+	.recommend__list {
+		flex-direction: column;
+		gap: 2.5rem;
+		align-items: center;
+	}
+	
+	.recommend__item {
+		width: 100%;
+		max-width: 325px;
+		height: auto;
+		min-height: 416px;
+	}
+	
+	.recommend__link {
+		width: 100%;
+		height: auto;
+		min-height: 396px;
+	}
+	
+	.recommend__content img {
+		height: 200px;
+	}
+	
+	.recommend__name {
+		font-size: 16px;
+	}
+	
+	.recommend__price {
+		font-size: 14px;
+	}
+}
+/* /recommend */
+
 /* products */
 .products {
 	display: flex;
@@ -995,8 +1202,12 @@ body.ohforest-page .information__brand {
   }
   
   .history h1 {
+	font-size: 2.8rem;
 	text-align: center;
-	margin-bottom: 60px;
+	margin-top: 80px;
+	margin-bottom: 4rem;
+	font-family: 'Zen Old Mincho', serif;
+	color: #F1F3F4;
   }
   
   .timeline {
@@ -1236,6 +1447,7 @@ body.ohforest-page .information__brand {
 .history h1 {
 	font-size: 2.8rem;
 	text-align: center;
+	margin-top: 80px;
 	margin-bottom: 4rem;
 	font-family: 'Zen Old Mincho', serif;
 	color: #F1F3F4;
@@ -1424,8 +1636,8 @@ body.ohforest-page .information__brand {
 }
 
 h1 {
-	font-size: 40px;
-	margin-bottom: 40px;
+	font-size: 40px !important;
+	margin-bottom: 0px;
 }
 
 .history h1 {
@@ -1579,28 +1791,78 @@ h1 {
 
 /* Section wrapper */
 .collection-section {
- padding: 20px 20px 60px 20px;
+ padding: 40px 40px 80px 40px;
  color: #000000;
  background: none;
  margin-bottom: 0;
+ text-align: center;
 }
 
 /* Title */
 .collection-title {
  font-family: var(--font-family-kaisei-harunoumi);
- font-size: 40px;
+ font-size: 32px;
  color: var(--text-black);
  text-align: center;
- margin-bottom: 40px;
+ margin-bottom: 30px;
+ margin-top: 30px;
+ margin-left: 0;
+}
+
+/* Category Filter */
+.category-filter {
+ display: flex;
+ justify-content: flex-start;
+ align-items: center;
+ gap: 40px;
+ margin-bottom: 15px;
+ margin-left: 300px;
+}
+
+body.osgarden-page .category-filter {
+    margin-bottom: 5px !important;
+}
+
+body.osgarden-page .category-filter .filter-text {
+ font-family: 'Zen Old Mincho', serif;
+ font-size: 24px;
+ color: #cccccc !important;
+ cursor: pointer;
+ transition: color 0.3s ease;
+ position: relative;
+}
+
+body.osgarden-page .category-filter .filter-text:hover {
+ color: #000000 !important;
+}
+
+body.osgarden-page .category-filter .filter-text.active {
+ color: #000000 !important;
+}
+
+.filter-text::after {
+ content: '';
+ position: absolute;
+ bottom: -5px;
+ left: 0;
+ width: 0;
+ height: 2px;
+ background-color: #000000;
+ transition: width 0.3s ease;
+}
+
+.filter-text:hover::after,
+.filter-text.active::after {
+ width: 100%;
 }
 
 /* Responsive grid for items */
 .collection-grid {
  display: grid;
  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
- gap: 40px;
+ gap: 60px;
  max-width: 1200px;
- margin: 0 auto 40px;
+ margin: 0 auto 60px;
 }
 
 /* Individual item */
@@ -1614,21 +1876,23 @@ h1 {
 }
 .ring-name {
  font-family: var(--font-family-kaisei-harunoumi);
- font-size: 24px;
- margin: 16px 0 8px;
+ font-size: 16px;
+ margin: 24px 0 12px;
+ text-align: center;
 }
 .ring-price {
  font-family: var(--font-family-zen-old-mincho);
  font-size: 16px;
  letter-spacing: 2px;
  margin: 0;
+ text-align: center;
 }
 
 /* Divider line between grid and note */
 .collection-divider {
  border: none;
  border-top: 1px solid rgba(0, 0, 0, 0.2);
- margin: 40px auto;
+ margin: 60px auto;
  max-width: 1200px;
 }
 
@@ -1638,38 +1902,85 @@ h1 {
  font-size: 16px;
  text-align: center;
  max-width: 800px;
- margin: 100px auto;
+ margin: 120px auto;
  line-height: 1.6;
+}
+
+/* JavaScriptから生成される要素のフォントサイズ設定 */
+.recommend__name {
+ font-size: 16px;
+}
+
+.recommend__price {
+ font-size: 16px;
+}
+
+.recommend__description {
+ font-size: 16px;
+}
+
+/* osg_collection.html専用のrecommend__container設定 */
+body.osgarden-page .recommend__container {
+max-width: 1400px;
+margin: 0 auto;
+padding: 0 2rem;
+display: flex;
+flex-direction: column;
+align-items: center;
 }
 
 /* Mobile tweaks */
 @media (max-width: 768px) {
  .collection-section {
-   padding: 16px 16px 40px 16px;
+   padding: 20px 24px 60px 24px;
  }
  .collection-title {
    font-size: 32px;
-   margin-bottom: 24px;
+   margin-bottom: 15px;
+   margin-top: 0px;
+   margin-left: 20px;
  }
+ 
+ .category-filter {
+   margin-bottom: 10px;
+   margin-left: 20px;
+   gap: 20px;
+   flex-wrap: wrap;
+ }
+ 
+ body.osgarden-page .category-filter .filter-text {
+   font-size: 20px;
+   color: #cccccc !important;
+ }
+ 
+ body.osgarden-page .category-filter .filter-text:hover,
+ body.osgarden-page .category-filter .filter-text.active {
+   color: #000000 !important;
+ }
+ 
  .collection-grid {
-   gap: 24px;
+   gap: 40px;
+ }
+ 
+ body.osgarden-page .recommend__container {
+   padding: 0 1rem;
  }
 }
 
 /* テキスト内のボタンを中央に配置 */
 .event .text .button {
-	display: inline-block;
-	margin-top: 1.5rem;
+display: inline-block;
+margin-top: 1.5rem;
 }
 
 /* テキスト内を中央寄せ */
 .event .text {
-	text-align: center;
+text-align: center;
 }
 .event .text h3,
 .event .text h4,
 .event .text p {
-	text-align: left;
+text-align: left;
 }
 
 /* Collection background image */
@@ -1851,6 +2162,7 @@ main {
 /* === OHFOREST.html専用 === */
 body.ohforest-page {
     padding-top: 0 !important;
+    background-color: #0A2200;
 }
 
 .header--ohforest {
@@ -1922,6 +2234,14 @@ body, body * {
 /* 全テキストを白（#FFFFFF）に設定 */
 body, body * {
     color: #FFFFFF !important;
+}
+
+body.osgarden-page, body.osgarden-page * {
+    color: #000000 !important;
+}
+
+body.osgarden-page .side-menu__link {
+    color: #F1F3F4 !important;
 }
 
 /* collection.html の main テキストを黒（#000000）に設定 */
@@ -2225,8 +2545,524 @@ body:not(.ohforest-page) .first_view.other-page .hero-visual {
 }
 
 /* information.html の pagination 選択中ページ番号の色 */
-body:not(.collection-page) .pagination button.selected {
+body.information-page .pagination button.selected {
   color: #000000 !important;
   background-color: #F1F3F4 !important;
   border-color: #F1F3F4 !important;
+}
+
+/* === OSGARDEN.html専用 === */
+body.osgarden-page {
+    padding-top: 0 !important;
+}
+
+/* OSGARDEN.html専用の色設定 - #0A2200を#944301に変更 */
+body.osgarden-page {
+    background-color: #FFFFFF;
+}
+
+body.osgarden-page .hero-visual {
+    background-color: #FFFFFF;
+}
+
+/* osgarden-pageのhero-visual内のテキスト色を#000000に設定 */
+body.osgarden-page .hero-visual p {
+    color: #000000 !important;
+}
+
+body.osgarden-page .link {
+    color: #000000 !important;
+}
+
+body.osgarden-page .link:hover {
+    color: #555555 !important;
+}
+
+body.osgarden-page .information {
+    background-color: #944301;
+}
+
+body.osgarden-page .information__link {
+    color: #000000 !important;
+}
+
+body.osgarden-page .information__news-link {
+    color: #000000 !important;
+}
+
+body.osgarden-page .information__news-link:hover {
+    color: #555555 !important;
+}
+
+body.osgarden-page .information__list,
+body.osgarden-page .information__brand {
+    color: #944301;
+}
+
+body.osgarden-page .footer {
+    background-color: #944301;
+}
+
+/* history sectionだけは#515151に変更 */
+body.osgarden-page .history {
+    background-color: #515151;
+}
+
+/* history section内のテキストボックスの背景色も#515151に合わせる */
+body.osgarden-page .history .event .text {
+    background-color: rgba(81, 81, 81, 0.8);
+}
+
+body.osgarden-page .artist {
+    background-color: #944301;
+}
+
+body.osgarden-page .history-section {
+    background-color: #944301;
+}
+
+body.osgarden-page .history-section .timeline-item::before {
+    box-shadow: 0 0 0 4px #944301;
+}
+
+
+
+@media (max-width: 768px) {
+    .first_view--osgarden,
+    .first_view--osgarden .hero-visual {
+        width: 100vw;
+        height: 100vh;
+        min-height: 100vh;
+    }
+    .first_view--osgarden .main-visual__image {
+        width: 100vw;
+        height: 100vh;
+    }
+}
+
+/* OSGARDEN.html専用のヘッダー色設定 */
+body.osgarden-page .header {
+    background-color: transparent;
+}
+
+body.osgarden-page .header.scrolled {
+    background-color: #944301;
+}
+
+/* osgarden-pageのサイドメニューの背景色を#944301に変更 */
+body.osgarden-page .side-menu {
+    background-color: #944301;
+}
+
+/* osgarden-pageのスクロール問題を修正 */
+body.osgarden-page .first_view {
+    overflow: visible;
+}
+
+body.osgarden-page .hero-visual {
+    overflow: visible;
+}
+
+
+
+body.osgarden-page .hero-visual {
+    margin-top: -80px;
+}
+
+body.osgarden-page {
+    background-color: #FFFFFF;
+}
+
+body.osgarden-page main {
+    background-color: #FFFFFF;
+    margin-top: 80px;
+}
+
+body.osgarden-page .recommend {
+    background-color: #FFFFFF;
+    padding-top: 0;
+}
+
+body.osgarden-page .recommend__container {
+    padding-top: 10rem;
+}
+
+.category {
+    background-image: url(../images/category_bg.png);
+    background-size: cover;
+    background-position: center;
+    padding: 80px 0;
+    text-align: center;
+}
+
+.category__title {
+    font-size: 32px;
+    color: #000000;
+    margin-bottom: 40px;
+    font-weight: normal;
+}
+
+.category__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    width: 80%;
+    margin: 0 auto;
+}
+
+.category__item {
+    text-align: center;
+}
+
+.category__item a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.category__item img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.category__item p {
+    margin-top: 10px;
+    color: #000000;
+}
+
+.collection {
+    text-align: center;
+    padding: 80px 0;
+}
+
+.collection__title {
+    font-size: 32px;
+    color: #000000;
+    margin-bottom: 40px;
+    font-weight: normal;
+}
+
+.collection__container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.collection__item-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.collection__item-image {
+    width: 400px;
+    height: 400px;
+    object-fit: cover;
+}
+
+.collection__item-logo {
+    height: 180px;
+    width: 180px;
+    object-fit: contain;
+}
+
+.image-container {
+    position: relative;
+    display: block;
+}
+
+.item-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.image-container:hover .item-overlay {
+    opacity: 1;
+}
+
+.recommend__more-link:hover {
+	background-color: #0A2200;
+	color: #FFFFFF;
+}
+
+body.osgarden-page .recommend__more-link {
+	color: #000000;
+	border-color: #000000;
+}
+
+body.osgarden-page .recommend__more-link:hover {
+	background-color: #000000;
+	color: #FFFFFF;
+}
+
+@media (max-width: 1200px) {
+	.recommend__list {
+		flex-direction: column;
+	}
+}
+
+body.osgarden-page .side-menu__link {
+    color: #F1F3F4 !important;
+}
+
+/* osgarden-pageのfirst view section（other-pageクラス付き）は黒色に設定 */
+body.osgarden-page .first_view.other-page,
+body.osgarden-page .first_view.other-page * {
+    color: #000000 !important;
+}
+
+/* osgarden-pageのhistory sectionとartist sectionは白色に設定 */
+body.osgarden-page .history,
+body.osgarden-page .history *,
+body.osgarden-page .artist,
+body.osgarden-page .artist * {
+    color: #FFFFFF !important;
+}
+
+/* osgarden-pageのフッターとその子要素は白色に設定 */
+body.osgarden-page .footer,
+body.osgarden-page .footer * {
+    color: #FFFFFF !important;
+}
+
+/* 商品個別ページ用スタイル */
+.product-detail-section {
+    padding: 60px 0 80px 0;
+    background-color: #FFFFFF;
+    min-height: calc(100vh - 200px);
+}
+
+.product-detail-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.product-detail-image {
+    text-align: center;
+}
+
+.product-detail-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.product-detail-content {
+    padding: 20px 0;
+}
+
+.product-detail-name {
+    font-size: 32px;
+    color: #000000;
+    margin-bottom: 20px;
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+.product-detail-price {
+    font-size: 24px;
+    color: #000000;
+    margin-bottom: 30px;
+    font-weight: normal;
+}
+
+.product-detail-description {
+    font-size: 18px;
+    color: #333333;
+    line-height: 1.6;
+    margin-bottom: 40px;
+}
+
+.product-detail-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.product-detail-button {
+    display: inline-block;
+    padding: 15px 40px;
+    background-color: #944301;
+    color: #FFFFFF;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 18px;
+    text-align: center;
+    transition: background-color 0.3s ease;
+    border: 2px solid #944301;
+}
+
+.product-detail-button:hover {
+    background-color: #7a3701;
+    border-color: #7a3701;
+}
+
+body.osgarden-page .product-detail-button {
+    color: #FFFFFF !important;
+}
+
+.product-detail-back-button {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: transparent;
+    color: #944301;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 16px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid #944301;
+}
+
+.product-detail-back-button:hover {
+    background-color: #944301;
+    color: #FFFFFF;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 768px) {
+    .product-detail-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 0 15px;
+    }
+    
+    .product-detail-section {
+        padding: 100px 0 60px 0;
+    }
+    
+    .product-detail-name {
+        font-size: 28px;
+    }
+    
+    .product-detail-price {
+        font-size: 20px;
+    }
+    
+    .product-detail-description {
+        font-size: 16px;
+    }
+    
+    .product-detail-button {
+        padding: 12px 30px;
+        font-size: 16px;
+    }
+    
+    .product-detail-back-button {
+        padding: 10px 25px;
+        font-size: 14px;
+    }
+}
+
+body.information-page .page-title {
+    color: #000000 !important;
+}
+body.information-page .tab-button {
+    color: #666 !important;
+}
+body.information-page .tab-button.active {
+    color: #000000 !important;
+    border-bottom: 2px solid #000 !important;
+}
+
+body.osgarden-page h1.collection-title {
+    text-align: left !important;
+    margin-left: 300px !important;
+}
+
+body.osgarden-page .category-filter {
+    margin-bottom: 5px !important;
+}
+
+
+
+body.osgarden-page .recommend__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    justify-items: start;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@media (max-width: 1200px) {
+    body.osgarden-page .recommend__list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    body.osgarden-page .recommend__list {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+}
+
+body.information-page .info-grid {
+    justify-content: start;
+}
+
+/* osg_collection.html の pagination ボタンの色を#944301に設定 */
+body.osgarden-page .pagination button {
+    background-color: #944301 !important;
+    border-color: #F1F3F4 !important;
+    color: #F1F3F4 !important;
+}
+
+body.osgarden-page .pagination button:hover:not(:disabled) {
+    background-color: #7a3701 !important;
+    color: #F1F3F4 !important;
+}
+
+body.osgarden-page .pagination button:disabled {
+    background-color: #F1F3F4 !important;
+    color: #944301 !important;
+    border-color: #F1F3F4 !important;
+}
+
+body.osgarden-page .product-detail-button {
+    color: #FFFFFF !important;
+}
+
+.product-detail-category {
+    grid-column: 1 / -1; /* カテゴリーを行全体に広げる */
+    text-align: left;
+    font-size: 2rem;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    color: #333;
+    font-weight: normal;
+}
+
+.product-detail-back-button {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: transparent;
+    color: #944301;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 16px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid #944301;
+}
+
+.product-detail-back-button:hover {
+    background-color: #944301;
+    color: #FFFFFF;
 }
