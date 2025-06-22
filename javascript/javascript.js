@@ -8,6 +8,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const header = document.querySelector('.header');
     const mainVisual = document.querySelector('.main-visual__image');
     const isOhforestPage = window.location.pathname.includes('ohforest.html');
+    const isOsgardenPage = window.location.pathname.includes('osgarden.html');
+    const isHeroPage = isOhforestPage || isOsgardenPage;
     const body = document.body;
 
     function toggleMenu() {
@@ -57,7 +59,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // スクロール処理
     function handleScroll() {
-        if (mainVisual && isOhforestPage) {
+        if (mainVisual && isHeroPage) {
             const mainVisualBottom = mainVisual.getBoundingClientRect().bottom;
             const triggerPoint = window.innerHeight * 0.6; // 画面の60%の位置でトリガー
             if (mainVisualBottom < triggerPoint) {
@@ -68,8 +70,8 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    // ohforest.html以外のページではヘッダーを最初から表示
-    if (!isOhforestPage) {
+    // ohforest.htmlとosgarden.html以外のページではヘッダーを最初から表示
+    if (!isHeroPage) {
         header.classList.add('scrolled');
     }
 
@@ -105,8 +107,10 @@ document.addEventListener('DOMContentLoaded', function() {
     if (headerLogo) {
         headerLogo.addEventListener('click', function(e) {
             e.preventDefault();
-            if (isOhforestPage) {
+            if (isHeroPage) {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (isOsgardenPage || document.body.classList.contains('osgarden-page')) {
+                window.location.href = 'osgarden.html';
             } else {
                 window.location.href = 'ohforest.html';
             }
@@ -117,8 +121,10 @@ document.addEventListener('DOMContentLoaded', function() {
             logoImg.style.cursor = 'pointer';
             logoImg.addEventListener('click', function(e) {
                 e.preventDefault();
-                if (isOhforestPage) {
+                if (isHeroPage) {
                     window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else if (isOsgardenPage || document.body.classList.contains('osgarden-page')) {
+                    window.location.href = 'osgarden.html';
                 } else {
                     window.location.href = 'ohforest.html';
                 }
