@@ -29,6 +29,7 @@
         
         <!-- JavaScript -->
         <script src="javascript/javascript.js"></script>
+        <script src="javascript/legal-editor.js"></script>
         <!-- /JavaScript -->
     </head>
     <body class="osgarden-page">
@@ -89,10 +90,19 @@
         <main>
             <section class="legal-section">
                 <div class="legal-container">
-                    <h1 class="legal-title">プライバシーポリシー</h1>
+                    <div class="legal-header">
+                        <h1 class="legal-title">プライバシーポリシー</h1>
+                        <button id="edit-btn" class="edit-btn">編集</button>
+                    </div>
                     <div class="legal-content">
-                        <!-- ここにプライバシーポリシーの内容を手作業で入力してください -->
-                        <p>こちらにプライバシーポリシーの内容を記載してください。</p>
+                        <div id="content-display" class="content-display">
+                            <p>こちらにプライバシーポリシーの内容を記載してください。</p>
+                        </div>
+                        <textarea id="content-editor" class="content-editor" style="display: none;" placeholder="プライバシーポリシーの内容を入力してください..."></textarea>
+                        <div id="editor-controls" class="editor-controls" style="display: none;">
+                            <button id="save-btn" class="save-btn">保存</button>
+                            <button id="cancel-btn" class="cancel-btn">キャンセル</button>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -141,6 +151,11 @@
                     〒619-1127<br>
                     京都府木津川市南加茂台6-12-1</p>
                 </div>
+            </div>
+            <div class="legal-links">
+                <a href="privacy.html" class="legal-link">プライバシーポリシー</a>
+                <a href="tokusho.html" class="legal-link">特定商取引法</a>
+                <a href="terms.html" class="legal-link">利用規約</a>
             </div>
             <p class="footer__copyright">©2025 OHFOREST</p>
         </footer>
