@@ -3066,3 +3066,112 @@ body.osgarden-page .product-detail-button {
     background-color: #944301;
     color: #FFFFFF;
 }
+
+/* 法的ページスタイル */
+.legal-section {
+    padding: 120px 40px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.legal-container {
+    background: #fff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.legal-title {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    text-align: center;
+    color: #333;
+    border-bottom: 2px solid #0A2200;
+    padding-bottom: 20px;
+}
+
+.legal-content {
+    line-height: 1.8;
+    color: #666;
+    font-size: 16px;
+}
+
+.legal-content p {
+    margin-bottom: 20px;
+}
+
+.legal-content h2 {
+    font-size: 1.4rem;
+    margin: 30px 0 15px;
+    color: #333;
+}
+
+.legal-content h3 {
+    font-size: 1.2rem;
+    margin: 25px 0 10px;
+    color: #444;
+}
+
+.legal-content ul, .legal-content ol {
+    margin: 15px 0;
+    padding-left: 25px;
+}
+
+.legal-content li {
+    margin-bottom: 8px;
+}
+
+/* 小さなリンクボタンスタイル */
+.legal-links {
+    text-align: right;
+    margin-top: 10px;
+    padding-top: 10px;
+    padding-right: 20px;
+}
+
+.legal-link {
+    color: #666;
+    text-decoration: none;
+    font-size: 12px;
+    margin: 0 15px;
+    border-bottom: 1px solid #666;
+    padding-bottom: 2px;
+    transition: color 0.3s ease, border-bottom-color 0.3s ease;
+}
+
+.legal-link:hover {
+    color: #0A2200;
+    border-bottom-color: #0A2200;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 768px) {
+    .legal-section {
+        padding: 100px 20px 40px;
+    }
+    
+    .legal-container {
+        padding: 20px;
+    }
+    
+    .legal-title {
+        font-size: 1.6rem;
+    }
+    
+    .legal-content {
+        font-size: 14px;
+    }
+    
+    .legal-links {
+        margin-top: 15px;
+        text-align: center;
+        padding-right: 0;
+    }
+    
+    .legal-link {
+        display: block;
+        margin: 10px 0;
+        text-align: center;
+    }
+}
+

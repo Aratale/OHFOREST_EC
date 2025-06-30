@@ -5,9 +5,11 @@ document.addEventListener('DOMContentLoaded', function() {
         //{ id: '商品ID', category: '分類', img: '画像ファイルの名前', name: '商品名', price: '価格', discription: '説明文', link: 'SquareのURL', recommend: 'T/F' },
         //categoryには、rings, necklaces, earrings, pierced earringsのいずれかを入力してください。
         //recommendには、trueかfalseを入力してください。　trueの商品は、osgarden.htmlにおすすめの商品として表示されます。　おすすめの商品として表示されるのは、上から三つまでです。
-        { id: 'sun-and-moon', category: 'necklaces', img: 'images/sun&moon2.png', name: 'サンアンドムーン', price: '7,800 yen', discription: '説明文', link: 'https://squareup.com/market/ohforest/products/sun-and-moon-necklace', recommend: 'true' },
-        { id: 'dragonfly', category: 'necklaces', img: 'images/dragonfly.png', name: 'ドラゴンフライ', price: '7,800 yen', discription: '説明文', link: 'https://squareup.com/market/ohforest/products/dragonfly-necklace', recommend: 'false' },
-        { id: 'yamori', category: 'earrings', img: 'images/yamori2.png', name: 'ヤモリーヌ', price: '7,800 yen', discription: '説明文', link: 'https://squareup.com/market/ohforest/products/yamori-earrings', recommend: 'true' },
+        { id: 'sun-and-moon', category: 'necklaces', img: 'images/sun&moon2.png', name: 'Sun&Moon', price: '17,600 yen', discription: '', link: 'https://square.link/u/91XjyQA4', recommend: 'true' },
+        { id: 'dragonfly', category: 'necklaces', img: 'images/osg_鷹.png', name: 'O’s Garden　鷹', price: '17,600 yen', discription: '', link: 'https://square.link/u/U9NTVz1D', recommend: 'false' },
+        { id: 'yamori', category: 'necklaces', img: 'images/osg_ヤモリ.png', name: 'O’s Garden　ヤモリ', price: '17,600 yen', discription: '', link: 'https://square.link/u/7O6ycm65', recommend: 'true' },
+        { id: 'riss', category: 'necklaces', img: 'images/osg_リス.png', name: 'O’s Garden　リス', price: '17,600 yen', discription: '', link: 'https://square.link/u/uTHtYCCL', recommend: 'true' },
+        { id: 'kamaki', category: 'necklaces', img: 'images/osg_kamakiri.png', name: 'O’s Garden　カマキリ', price: '7,800 yen', discription: '', link: 'https://square.link/u/7O6ycm65', recommend: 'false' },
         { id: 'rose-chanma', category: 'rings', img: 'images/info2.png', name: 'ローズちゃま', price: '7,800 yen', discription: '説明文', link: 'https://squareup.com/market/ohforest/products/rose-chanma-ring', recommend: 'false' },
         { id: 'happa-senpai', category: 'rings', img: 'images/hapa.png', name: 'ハパー先輩', price: '7,800 yen', discription: '説明文', link: 'https://squareup.com/market/ohforest/products/happa-senpai-ring', recommend: 'true' },
         { id: 'nantoka-ring', category: 'rings', img: 'images/info1.png', name: 'Nantoka Ring', price: '7,800 yen', discription: '説明文', link: 'https://squareup.com/market/ohforest/products/nantoka-ring', recommend: 'false' },
