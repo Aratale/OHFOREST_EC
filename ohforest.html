@@ -66,7 +66,7 @@
                 <li class="side-menu__item">
                     <a href="mailto:mail@ohforest.com" class="side-menu__link">お問い合わせ</a>
                 </li>
-                <a href="https://www.instagram.com/ohforest_official"><img src="images/instagram.png" alt="Instagram"></a>
+                <!--<a href="https://www.instagram.com/ohforest_official"><img src="images/instagram.png" alt="Instagram"></a>-->
             </ul>
         </nav>
 
@@ -133,9 +133,20 @@
             <section id="information" class="information">
                 <div class="information__container">
                     <h1 class="information__title">Information</h1>
-                    <ul class="information__list" id="ohforest-information-list">
+                    <div class="information__slider-container">
+                        <button class="information__slider-btn information__slider-btn--prev" id="info-prev-btn" aria-label="前の情報">
+                            <span>‹</span>
+                        </button>
+                        <ul class="information__list" id="ohforest-information-list">
+                            <!-- JavaScriptで動的に生成 -->
+                        </ul>
+                        <button class="information__slider-btn information__slider-btn--next" id="info-next-btn" aria-label="次の情報">
+                            <span>›</span>
+                        </button>
+                    </div>
+                    <div class="information__slider-dots" id="info-dots">
                         <!-- JavaScriptで動的に生成 -->
-                    </ul>
+                    </div>
                     <a href="information.html" class="information__news-link">ニュース一覧</a>
                 </div>
             </section>
@@ -189,40 +200,6 @@
             <p class="footer__copyright">©2025 OHFOREST</p>
         </footer>
         <!----- /footer ----->
-        <script>
-        // information.jsのデータを利用
-        document.addEventListener('DOMContentLoaded', function() {
-          if (!window.informationData) return;
-          const list = document.getElementById('ohforest-information-list');
-          if (!list) return;
-          list.innerHTML = '';
-          const items = window.informationData.slice(0, 3);
-          items.forEach(function(info, idx) {
-            // brand, titleがなければ空文字
-            const brand = info.brand ? `【${info.brand}】` : '';
-            const title = info.title ? info.title : '';
-            // imgがなければダミー画像
-            const img = info.img ? info.img : 'images/info1.png';
-            // HTML構造は既存と同じ
-            const li = document.createElement('li');
-            li.className = 'information__item';
-            li.innerHTML = `
-              <a href="#" class="information__link">
-                <div class="information__content">
-                  <img src="${img}" alt="${brand} ${title}">
-                  <p class="information__brand">${brand}</p>
-                  <p class="information__title">${title}</p>
-                </div>
-              </a>
-            `;
-            // クリックでinformation.html?info=idxに遷移
-            li.querySelector('.information__link').addEventListener('click', function(e) {
-              e.preventDefault();
-              window.location.href = `information.html?info=${idx}`;
-            });
-            list.appendChild(li);
-          });
-        });
-        </script>
+
     </body>
 </html>

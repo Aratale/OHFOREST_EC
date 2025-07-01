@@ -275,4 +275,172 @@ window.addEventListener('DOMContentLoaded', () => {
             }
         }
     }
-}); 
+});
+
+// information.js - モバイル用スライダー機能付き
+
+// グローバル変数
+let currentSlide = 0;
+let totalSlides = 0;
+let isMobile = false;
+
+// データの定義
+window.informationData = [
+    {
+        brand: "OHFOREST",
+        title: "2025年1月 新年のご挨拶",
+        img: "images/info1.png"
+    },
+    {
+        brand: "OHFOREST",
+        title: "2024年12月 年末年始営業のお知らせ",
+        img: "images/info2.png"
+    },
+    {
+        brand: "OHFOREST",
+        title: "2024年11月 新商品入荷のお知らせ",
+        img: "images/info3.png"
+    }
+];
+
+// DOM読み込み完了時の処理
+document.addEventListener('DOMContentLoaded', function() {
+    if (!window.informationData) return;
+    
+    const list = document.getElementById('ohforest-information-list');
+    if (!list) return;
+    
+    // 画面サイズの判定
+    checkScreenSize();
+    
+    // 初期表示
+    renderInformation();
+    
+    // イベントリスナーの設定
+    setupEventListeners();
+    
+    // リサイズイベントの監視
+    window.addEventListener('resize', function() {
+        checkScreenSize();
+        renderInformation();
+    });
+});
+
+// 画面サイズの判定
+function checkScreenSize() {
+    isMobile = window.innerWidth <= 768;
+}
+
+// informationの表示
+function renderInformation() {
+    const list = document.getElementById('ohforest-information-list');
+    const dotsContainer = document.getElementById('info-dots');
+    
+    if (!list) return;
+    
+    list.innerHTML = '';
+    
+    if (isMobile) {
+        // モバイル用：1つずつ表示
+        totalSlides = window.informationData.length;
+        renderMobileSlider(list, dotsContainer);
+    } else {
+        // PC用：3つ同時表示
+        renderDesktopView(list);
+    }
+}
+
+// モバイル用スライダーの表示
+function renderMobileSlider(list, dotsContainer) {
+    // ドットの生成
+    if (dotsContainer) {
+        dotsContainer.innerHTML = '';
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('button');
+            dot.className = `information__slider-dot ${i === currentSlide ? 'active' : ''}`;
+            dot.setAttribute('data-slide', i);
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsContainer.appendChild(dot);
+        }
+    }
+    
+    // 現在のスライドのみを表示
+    list.innerHTML = '';
+    const currentInfo = window.informationData[currentSlide];
+    const li = createInformationItem(currentInfo, currentSlide);
+    list.appendChild(li);
+}
+
+// PC用の表示
+function renderDesktopView(list) {
+    const items = window.informationData.slice(0, 3);
+    items.forEach(function(info, idx) {
+        const li = createInformationItem(info, idx);
+        list.appendChild(li);
+    });
+}
+
+// informationアイテムの作成
+function createInformationItem(info, idx) {
+    const brand = info.brand ? `【${info.brand}】` : '';
+    const title = info.title ? info.title : '';
+    const img = info.img ? info.img : 'images/info1.png';
+    
+    const li = document.createElement('li');
+    li.className = 'information__item';
+    li.innerHTML = `
+        <a href="#" class="information__link">
+            <div class="information__content">
+                <img src="${img}" alt="${brand} ${title}">
+                <p class="information__brand">${brand}</p>
+                <p class="information__title">${title}</p>
+            </div>
+        </a>
+    `;
+    
+    // クリックイベント
+    li.querySelector('.information__link').addEventListener('click', function(e) {
+        e.preventDefault();
+        window.location.href = `information.html?info=${idx}`;
+    });
+    
+    return li;
+}
+
+// イベントリスナーの設定
+function setupEventListeners() {
+    const prevBtn = document.getElementById('info-prev-btn');
+    const nextBtn = document.getElementById('info-next-btn');
+    
+    if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+            if (isMobile) {
+                goToSlide(currentSlide - 1);
+            }
+        });
+    }
+    
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+            if (isMobile) {
+                goToSlide(currentSlide + 1);
+            }
+        });
+    }
+}
+
+// 指定したスライドに移動
+function goToSlide(slideIndex) {
+    if (!isMobile) return;
+    
+    if (slideIndex < 0) {
+        slideIndex = totalSlides - 1;
+    } else if (slideIndex >= totalSlides) {
+        slideIndex = 0;
+    }
+    
+    currentSlide = slideIndex;
+    renderInformation();
+}
+
+ 
