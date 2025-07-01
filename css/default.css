@@ -1,6 +1,7 @@
 /* body */
 body {
 	color: #000000;
+	background-color: #0A2200;
 	font-family: 'Zen Old Mincho', serif;
 	font-size: 20px;
 	margin: 0;
@@ -9,6 +10,15 @@ body {
 	display: flex;
 	flex-direction: column;
 	min-height: 100vh;
+}
+
+/* モバイル用のレスポンシブ対応 */
+@media (max-width: 768px) {
+	body {
+		overflow-x: hidden;
+		width: 100%;
+		max-width: 100vw;
+	}
 }
 
 h1 {
@@ -299,7 +309,7 @@ body.menu-open main {
 
 .main-visual__image {
 	width: 100vw;
-	height: 110vh;
+	height: calc(100vh - 80px);
 	object-fit: cover;
 	object-position: center bottom;
 	position: absolute;
@@ -314,9 +324,26 @@ body.menu-open main {
 	transform: scale(1.02);
 }
 
+/* モバイル用のhero画像サイズ修正 */
+@media (max-width: 768px) {
+	.main-visual__image {
+		width: 100%;
+		height: 100vh;
+		transform: none;
+		max-width: 100%;
+	}
+}
+
 .main-visual__image.fixed {
 	position: fixed;
-	height: 110vh;
+	height: calc(100vh - 80px);
+}
+
+/* モバイル用のfixed画像サイズ修正 */
+@media (max-width: 768px) {
+	.main-visual__image.fixed {
+		height: 100vh;
+	}
 }
 /* /main-visual */
 
@@ -328,9 +355,19 @@ body.menu-open main {
 	overflow: hidden;
 }
 
+/* モバイル用のfirst_view修正 */
+@media (max-width: 768px) {
+	.first_view {
+		width: 100%;
+		max-width: 100vw;
+		overflow: hidden;
+	}
+}
+
 .first_view.other-page {
 	padding-top: 120px;
 	box-sizing: border-box;
+	margin-bottom: 0;
 }
 
 .first_view.other-page .hero-visual {
@@ -338,9 +375,11 @@ body.menu-open main {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	min-height: 100vh;
+	height: calc(100vh - 80px);
 	margin-top: 0 !important;
+	margin-bottom: 0 !important;
 	transform: translateY(-100px);
+	overflow: hidden;
 }
 
 .first_view.other-page .hero-visual p {
@@ -401,6 +440,63 @@ body.menu-open main {
 	z-index: 1;
 }
 
+/* モバイル用のhero-visual修正 */
+@media (max-width: 768px) {
+	.hero-visual {
+		width: 100%;
+		max-width: 100vw;
+		overflow: hidden;
+		height: auto;
+		min-height: 100vh;
+		padding: 20px 0;
+	}
+
+	.first_view.other-page {
+		padding-top: 0 !important;
+	}
+	
+	.first_view.other-page .hero-visual {
+		transform: translateY(0);
+		height: calc(100vh - 80px);
+		padding: 0;
+		box-sizing: border-box;
+		position: relative;
+		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-start;
+		align-items: center;
+	}
+
+	.first_view.other-page .hero-visual p {
+		font-size: 12px !important;
+		margin: 0 0 20px 0;
+		padding: 0 15px;
+		line-height: 1.4;
+		position: relative;
+		z-index: 2;
+		text-align: center;
+	}
+
+	.first_view.other-page .hero-visual p:first-of-type {
+		font-size: 18px !important;
+		margin-bottom: 30px;
+		margin-top: 20px !important;
+		padding-top: 0;
+	}
+
+	.first_view.other-page .hero-visual .main-visual__image {
+		width: 100%;
+		height: calc(100vh - 80px);
+		object-fit: cover;
+		position: absolute;
+		top: 0;
+		left: 0;
+		z-index: 1;
+		order: -1;
+	}
+}
+
 .hero-visual.fixed {
 	position: fixed;
 	top: 0;
@@ -445,7 +541,7 @@ body.menu-open main {
 .link:hover {
 	text-decoration: none;
 	background-color: #F1F3F4;
-	color: #0A2200;
+	color: #0A2200 !important;
 }
 /* /first-view */
 
@@ -555,7 +651,6 @@ img[src*="instagram"] {
 	height: auto;
 	transition: all 0.3s ease;
 	filter: brightness(0.8) saturate(0.7);
-	padding: 30px 20px;
 }
 
 img[src*="instagram"]:hover {
@@ -627,6 +722,14 @@ img[src*="instagram"]:hover {
 	overflow: hidden;
 }
 
+	@media (max-width: 768px) {
+		.information__link {
+			width: 100%;
+			height: 320px;
+			padding: 1rem;
+		}
+	}
+
 .information__link::before {
 	content: '';
 	position: absolute;
@@ -634,7 +737,7 @@ img[src*="instagram"]:hover {
 	left: 0;
 	width: 100%;
 	height: 100%;
-	background-color: rgba(10, 34, 0, 0.7);
+	background-color: rgba(0, 0, 0, 0.6);
 	opacity: 0;
 	transition: opacity 0.3s ease;
 }
@@ -661,6 +764,14 @@ img[src*="instagram"]:hover {
 	transition: transform 0.3s ease;
 }
 
+	@media (max-width: 768px) {
+		.information__content img {
+			width: 100%;
+			height: 200px;
+			margin-bottom: 0.5rem;
+		}
+	}
+
 .information__content p {
 	margin: 0;
 	padding: 0;
@@ -670,6 +781,14 @@ img[src*="instagram"]:hover {
 	width: 275px;
 	transition: color 0.3s ease;
 }
+
+	@media (max-width: 768px) {
+		.information__content p {
+			width: 100%;
+			font-size: 14px;
+			line-height: 1.3;
+		}
+	}
 
 .information__link:hover .information__content img {
 	transform: scale(1.05);
@@ -700,7 +819,7 @@ img[src*="instagram"]:hover {
 
 .information__news-link:hover {
 	background-color: #F1F3F4;
-	color: #0A2200;
+	color: #0A2200 !important;
 }
 
 body.ohforest-page .information__list,
@@ -712,6 +831,148 @@ body.ohforest-page .information__brand {
   margin-bottom: 0.5rem;
 }
 /* /information */
+
+/* information slider for mobile */
+.information__slider-container {
+	position: relative;
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.information__slider-btn {
+	display: none;
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	background: rgba(241, 243, 244, 0.8);
+	border: none;
+	border-radius: 50%;
+	width: 50px;
+	height: 50px;
+	cursor: pointer;
+	z-index: 10;
+	transition: all 0.3s ease;
+	font-size: 24px;
+	color: #0A2200;
+	align-items: center;
+	justify-content: center;
+}
+
+.information__slider-btn:hover {
+	background: rgba(241, 243, 244, 1);
+	transform: translateY(-50%) scale(1.1);
+}
+
+.information__slider-btn--prev {
+	left: -60px;
+}
+
+.information__slider-btn--next {
+	right: -60px;
+}
+
+.information__slider-dots {
+	display: none;
+	justify-content: center;
+	gap: 8px;
+	margin-top: 2rem;
+}
+
+.information__slider-dot {
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: rgba(241, 243, 244, 0.5);
+	border: none;
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+
+.information__slider-dot.active {
+	background: #F1F3F4;
+}
+
+/* モバイル用のスライダー設定 */
+@media (max-width: 768px) {
+	.information__slider-container {
+		overflow: hidden;
+		position: relative;
+		width: 100%;
+		margin: 0 auto;
+	}
+
+	.information__slider-btn {
+		display: flex;
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		z-index: 10;
+	}
+
+	.information__slider-dots {
+		display: flex;
+	}
+
+	.information__list {
+		display: flex;
+		transition: transform 0.3s ease;
+		gap: 0;
+		width: 100%;
+		margin: 0;
+		padding: 0;
+	}
+
+	.information__item {
+		min-width: 100%;
+		flex-shrink: 0;
+		margin: 0;
+		width: 100%;
+		height: 350px;
+		border: none;
+	}
+
+	.link {
+		text-align: center;
+		white-space: nowrap;
+	}
+
+	/* スライダーボタンの位置調整 */
+	.information__slider-btn--prev {
+		left: 10px;
+	}
+
+	.information__slider-btn--next {
+		right: 10px;
+	}
+}
+
+@media (max-width: 480px) {
+	.information__slider-btn {
+		width: 40px;
+		height: 40px;
+		font-size: 20px;
+	}
+
+	.information__slider-btn--prev {
+		left: 5px;
+	}
+
+	.information__slider-btn--next {
+		right: 5px;
+	}
+
+	.information__slider-dots {
+		margin-top: 1.5rem;
+		gap: 6px;
+	}
+
+	.information__slider-dot {
+		width: 10px;
+		height: 10px;
+	}
+}
 
 /* recommend */
 .recommend {
@@ -1056,11 +1317,14 @@ body.ohforest-page .information__brand {
 	padding-left: 40px;
 	text-align: right;
 	align-items: flex-end;
+	position: relative;
 }
 
 .address_footer p {
 	font-size: 16px;
 }
+
+
 
 .footer__logo img {
 	height: 90px;
@@ -1124,9 +1388,9 @@ body.ohforest-page .information__brand {
 
 .footer__copyright {
 	position: static;
-	margin-top: 40px;
+	margin-top: 0;
 	text-align: center;
-	padding: 20px 0;
+	padding: 10px 0;
 	font-size: 16px;
 	color: rgba(241, 243, 244, 0.7);
 }
@@ -1134,53 +1398,215 @@ body.ohforest-page .information__brand {
 @media (max-width: 768px) {
 	.footer__content {
 		flex-direction: column;
-		padding: 30px 20px;
+		padding: 10px 8px;
+		max-height: 60vh;
+		overflow: hidden;
 	}
 
 	.ohforest_footer,
 	.orsgarden_footer,
 	.address_footer {
 		width: 100%;
-		padding: 20px 0;
+		padding: 0;
 		text-align: center;
 		align-items: center;
 		border-right: none;
+		position: relative;
+		margin: 0 !important;
 	}
 
+	/* ohforest_footerの下にマージンを追加 */
+	.ohforest_footer {
+		margin-bottom: 32px !important;
+	}
+
+	/* orsgarden_footerの下マージンを削除してアドレスとの余白をなくす */
 	.orsgarden_footer {
-		padding-left: 30px;
-		padding-right: 30px;
+		margin-bottom: 0 !important;
+	}
+
+	/* ロゴとリンクを左右に配置 */
+	.ohforest_footer {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		text-align: left;
+		padding: 4px 0;
+		width: 100%;
+	}
+
+	.footer-top-section {
+		display: flex;
+		justify-content: center;
+		align-items: flex-start;
+		width: 100%;
+		gap: 30px;
+	}
+
+	.ohforest_footer .footer__logo {
+		text-align: left;
+		align-items: flex-start;
+		margin: 0;
+		padding: 0;
+		flex-shrink: 0;
+	}
+
+	.ohforest_footer .footer__links {
+		text-align: right;
+		align-items: flex-end;
+		margin: 0;
+		padding: 0;
+		flex-shrink: 0;
+	}
+
+	/* footer_linksの間隔を狭く */
+	.footer__links a {
+		margin-bottom: 0;
+		font-size: 12px;
+		margin-left: 0;
+		margin-right: 0;
+		padding: 0;
+	}
+
+	/* 各要素間の線を追加 */
+	.ohforest_footer::after {
+		content: '';
+		position: absolute;
+		bottom: 0;
+		left: 10%;
+		width: 80%;
+		height: 1px;
+		background-color: rgba(241, 243, 244, 0.3);
+	}
+
+	.orsgarden_footer::after {
+		content: '';
+		position: absolute;
+		bottom: 0;
+		left: 10%;
+		width: 80%;
+		height: 1px;
+		background-color: rgba(241, 243, 244, 0.3);
+	}
+
+
+
+
+
+	.orsgarden_footer {
+		padding: 4px 8px;
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		text-align: left;
+		width: 100%;
+		margin-bottom: 0 !important;
+	}
+
+	.orsgarden_footer .footer-top-section {
+		display: flex;
+		justify-content: center;
+		align-items: flex-start;
+		width: 100%;
+		gap: 30px;
+	}
+
+	.orsgarden_footer .footer__logo {
+		text-align: left;
+		align-items: flex-start;
+		margin: 0;
+		padding: 0;
+		flex-shrink: 0;
+	}
+
+	.orsgarden_footer .footer__links {
+		text-align: right;
+		align-items: flex-end;
+		margin: 0;
+		padding: 0;
+		flex-shrink: 0;
 	}
 
 	.address_footer {
 		text-align: center;
+		padding: 0 8px 0 8px;
 		align-items: center;
+		margin: 0 !important;
+		top: 0 !important;
+		position: relative;
 	}
 
 	.address_footer p {
-		font-size: 16px;
+		font-size: 12px;
+		margin: 0 !important;
+		padding: 0 !important;
+		line-height: 1.2;
+	}
+
+	.address_footer p:first-child {
+		margin: 0 !important;
+		padding: 0 !important;
+	}
+
+	.footer__logo img {
+		height: 45px;
+		margin-right: 0;
+		margin-bottom: 2px;
+	}
+
+	/* osg_logoのサイズをof_logoに合わせる */
+	.footer__logo img[src*="osg_logo_wt"] {
+		height: 45px !important;
 	}
 
 	.footer__social-links {
+		margin-top: 0;
 		align-items: center;
+		display: flex;
+		flex-direction: row;
+		gap: 10px;
+		margin-left: 0;
+		justify-content: center;
+		width: 100%;
 	}
 
 	.footer__social-links a {
+		display: flex;
+		align-items: center;
+		gap: 5px;
+		margin-bottom: 1px;
 		justify-content: center;
-	}
-
-	.footer__social-links a span {
-		/* margin-left: 10px; */
+		font-size: 12px;
 	}
 
 	.footer__social-links img {
+		width: 16px;
+		height: 16px;
 		display: block;
 	}
 
+	.footer__social-links a span {
+		margin-left: 3px;
+	}
+
 	.footer__social-icon-wrapper {
-		justify-content: center;
-		width: 30px;
-		margin-right: 10px;
+		width: 20px;
+		margin-right: 4px;
+	}
+
+
+
+	.footer__copyright {
+		margin-top: 5px;
+		padding: 4px 0;
+		font-size: 11px;
+	}
+
+	/* footer全体の高さ制限 */
+	.footer {
+		padding: 15px 0 8px;
+		max-height: 60vh;
+		overflow: hidden;
 	}
 }
 
@@ -1197,8 +1623,9 @@ body.ohforest-page .information__brand {
   
   /* === History Section === */
   .history {
-	padding: 60px 0;
+	padding: 0 0 60px 0;
 	background-color: #0A2200;
+	margin-top: 0;
   }
   
   .history h1 {
@@ -1212,17 +1639,19 @@ body.ohforest-page .information__brand {
   
   .timeline {
 	position: relative;
-	max-width: 1000px;
+	max-width: 1200px;
 	margin: 0 auto;
 	padding: 0 20px;
   }
   
-  .timeline img[src*="line.png"] {
+  .timeline::before {
+	content: '';
 	position: absolute;
 	left: 50%;
 	transform: translateX(-50%);
 	height: 100%;
-	width: auto;
+	width: 2px;
+	background: linear-gradient(to bottom, transparent, #F1F3F4 20%, #F1F3F4 80%, transparent);
 	z-index: 1;
 }
   
@@ -1230,12 +1659,36 @@ body.ohforest-page .information__brand {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	margin-bottom: 40px;
+	margin-bottom: 80px;
 	position: relative;
-	z-index: 5;
+	z-index: 10;
 	padding: 0;
 	min-height: 400px;
 	width: 100%;
+}
+
+.event::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  background: #F1F3F4;
+  border-radius: 50%;
+  border: 4px solid #0A2200;
+  box-shadow: 0 0 0 4px #0A2200, 0 2px 8px rgba(0,0,0,0.15);
+  z-index: 10;
+}
+
+@media (max-width: 768px) {
+  .event::before {
+    width: 14px;
+    height: 14px;
+    border-width: 2px;
+    box-shadow: 0 0 0 2px #0A2200, 0 1px 4px rgba(0,0,0,0.10);
+  }
 }
 
 .event:nth-child(odd) {
@@ -1246,21 +1699,43 @@ body.ohforest-page .information__brand {
 	flex-direction: row-reverse;
 }
 
-.event img {
-	width: 40%;
-	height: auto;
-	object-fit: cover;
-	position: relative;
-	z-index: 15;
+.event:nth-child(odd) img {
+	margin-left: 0;
+	margin-right: auto;
+	position: absolute;
+	left: 50px;
+}
+
+.event:nth-child(even) img {
+	margin-right: 0;
+	margin-left: auto;
+	position: absolute;
+	right: 50px;
+}
+
+.event:nth-child(odd) .text {
+	margin-left: 0;
+	margin-right: auto;
+	position: absolute;
+	left: 0;
+}
+
+.event:nth-child(even) .text {
+	margin-right: 0;
+	margin-left: auto;
+	position: absolute;
+	right: 0;
 }
 
 .event .text {
-	width: 50%;
-	padding: 15px;
+	width: 40%;
+	text-align: left;
 	position: relative;
 	z-index: 15;
 	background-color: rgba(10, 34, 0, 0.8);
+	padding: 20px;
 	border-radius: 8px;
+	box-sizing: border-box;
 }
 
 .event .text h3 {
@@ -1368,7 +1843,7 @@ body.ohforest-page .information__brand {
 
 /* === Button in history (O's Garden button) === */
 .button img {
-	width: 200px;
+	width: 300px;
 	margin-top: 1rem;
 	transition: transform 0.3s ease;
 }
@@ -1382,31 +1857,95 @@ body.ohforest-page .information__brand {
 	.event {
 		flex-direction: column;
 		padding: 0 15px;
+		min-height: auto;
+		margin-bottom: 40px;
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
 	}
 
 	.event:nth-child(odd) {
 		flex-direction: column;
 	}
 
+	.event:nth-child(odd) .text {
+		position: relative !important;
+		left: auto !important;
+		right: auto !important;
+		margin: 0 !important;
+	}
+
+	.event:nth-child(odd) img {
+		position: relative !important;
+		left: auto !important;
+		right: auto !important;
+		margin: 0 auto 20px auto !important;
+	}
+
 	.event:nth-child(even) {
 		flex-direction: column;
+	}
+
+	.event:nth-child(even) .text {
+		position: relative !important;
+		left: auto !important;
+		right: auto !important;
+		margin: 0 !important;
+	}
+
+	.event:nth-child(even) img {
+		position: relative !important;
+		left: auto !important;
+		right: auto !important;
+		margin: 0 auto 20px auto !important;
 	}
 
 	.event img,
 	.event .text {
 		width: 100%;
+		position: relative;
+	}
+
+	.event img {
+		width: 100%;
+		max-width: 300px;
+		margin: 0 auto 20px auto;
+		display: block;
+		position: relative;
+		left: auto;
+		right: auto;
+		border-radius: 0;
+		padding: 15px;
+		box-sizing: border-box;
 	}
 
 	.event .text {
+		width: 100%;
 		text-align: center;
+		position: relative;
+		background-color: rgba(10, 34, 0, 0.9);
+		padding: 15px;
+		border-radius: 8px;
+		margin: 0;
+		left: auto;
+		right: auto;
 	}
 
 	.event .text h3 {
-		font-size: 1.6rem;
+		font-size: 1.4rem;
+		margin-bottom: 15px;
 	}
 
 	.event .text p {
-		font-size: 0.95rem;
+		font-size: 0.9rem;
+		line-height: 1.6;
+	}
+
+	.event .button img {
+		width: 300px;
+		display: block;
+		transition: transform 0.3s ease;
 	}
 
 	.artist {
@@ -1419,13 +1958,22 @@ body.ohforest-page .information__brand {
 	}
 
 	.artist img {
-		width: 100%;
-		max-height: none;
-		margin-bottom: 20px;
+		width: 80%;
+		max-width: 300px;
+		height: auto;
+		margin: 0 auto 20px auto;
+		display: block;
 	}
 
 	.artist .bio {
 		width: 100%;
+		text-align: center;
+	}
+
+	.artist .bio p {
+		font-size: 0.9rem;
+		line-height: 1.6;
+		margin-bottom: 15px;
 	}
 
 	.hero-visual p {
@@ -1434,7 +1982,23 @@ body.ohforest-page .information__brand {
 	}
 
 	.timeline {
-		gap: 3rem;
+		gap: 2rem;
+		padding: 0 10px;
+		position: relative;
+	}
+
+	.timeline img[src*="line.png"] {
+		display: none;
+	}
+
+	.history h1 {
+		font-size: 2rem;
+		margin-top: 40px;
+		margin-bottom: 2rem;
+	}
+
+	.history {
+		padding: 40px 0;
 	}
 }
 
@@ -1460,97 +2024,126 @@ body.ohforest-page .information__brand {
 	padding: 0 20px;
 }
 
-.timeline img[src*="line.png"] {
+.timeline::before {
+	content: '';
 	position: absolute;
 	left: 50%;
 	transform: translateX(-50%);
 	height: 100%;
-	width: auto;
+	width: 2px;
+	background: linear-gradient(to bottom, transparent, #F1F3F4 20%, #F1F3F4 80%, transparent);
 	z-index: 1;
 }
 
 .event {
+	position: relative;
+	z-index: 2;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	margin-bottom: 80px;
-	position: relative;
-	z-index: 10;
 	padding: 0;
 	min-height: 400px;
 	width: 100%;
 }
 
+.event::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  background: #F1F3F4;
+  border-radius: 50%;
+  border: 4px solid #0A2200;
+  box-shadow: 0 0 0 4px #0A2200, 0 2px 8px rgba(0,0,0,0.15);
+  z-index: 10;
+}
+
+@media (max-width: 768px) {
+  .event::before {
+    width: 14px;
+    height: 14px;
+    border-width: 2px;
+    box-shadow: 0 0 0 2px #0A2200, 0 1px 4px rgba(0,0,0,0.10);
+  }
+}
+
 .event:nth-child(odd) {
-	flex-direction: row-reverse;
-	justify-content: flex-end;
-}
-
-.event:nth-child(odd) .text {
-	margin-right: 0;
-	margin-left: auto;
-	position: absolute;
-	right: 0;
-}
-
-.event:nth-child(odd) img {
-	margin-left: 0;
-	margin-right: auto;
-	position: absolute;
-	left: 50px;
-}
-
-.event:nth-child(even) {
 	flex-direction: row;
 	justify-content: flex-start;
 }
 
-.event:nth-child(even) .text {
+.event:nth-child(odd) .text {
 	margin-left: 0;
 	margin-right: auto;
 	position: absolute;
 	left: 0;
 }
 
-.event:nth-child(even) img {
+.event:nth-child(even) {
+	flex-direction: row-reverse;
+	justify-content: flex-end;
+}
+
+.event:nth-child(even) .text {
 	margin-right: 0;
 	margin-left: auto;
 	position: absolute;
-	right: 50px;
+	right: 0;
 }
 
 .event img {
-	width: 40%;
-	max-width: 400px;
+	width: 50%;
+	max-width: 450px;
 	height: auto;
-	border-radius: 12px;
+	border-radius: 0;
 	box-shadow: 0 4px 20px rgba(0,0,0,0.2);
 	position: relative;
 	z-index: 15;
+	padding: 20px 32px;
+	box-sizing: border-box;
+}
+
+.event:nth-child(odd) img {
+	margin-right: 0;
+	margin-left: auto;
+	position: absolute;
+	right: 0;
+}
+
+.event:nth-child(even) img {
+	margin-left: 0;
+	margin-right: auto;
+	position: absolute;
+	left: 0;
 }
 
 .event .text {
-	width: 45%;
+	width: 40%;
 	text-align: left;
 	position: relative;
 	z-index: 15;
 	background-color: rgba(10, 34, 0, 0.8);
 	padding: 20px;
 	border-radius: 8px;
+	box-sizing: border-box;
 }
 
 .event:nth-child(even) .text {
-	margin-left: 0;
-	margin-right: auto;
-	position: absolute;
-	left: 0px;
-}
-
-.event:nth-child(odd) .text {
 	margin-right: 0;
 	margin-left: auto;
 	position: absolute;
 	right: 0px;
+}
+
+.event:nth-child(odd) .text {
+	margin-left: 0;
+	margin-right: auto;
+	position: absolute;
+	left: 0px;
 }
 
 .event .text h3 {
@@ -1569,9 +2162,8 @@ body.ohforest-page .information__brand {
 
 /* ボタン画像（O's Gardenリンク） */
 .event .button img {
-	width: 200px;
+	width: 300px;
 	display: block;
-	margin: 1.5rem auto 0;
 	transition: transform 0.3s ease;
 }
 
@@ -1581,8 +2173,29 @@ body.ohforest-page .information__brand {
 
 /* ===== Responsive ===== */
 @media (max-width: 1024px) {
+	/* 中央線を左側に移動 */
+	.timeline::before {
+		left: 20px;
+		transform: none;
+	}
+	
+	/* 印を線の上に配置 */
+	.timeline .event::before {
+		left: 20px;
+		transform: translateX(-50%);
+		top: 50%;
+	}
+	
 	.event {
 		flex-direction: column;
+		align-items: flex-start;
+		padding-left: 40px;
+		padding-right: 20px;
+	}
+	
+	/* ボタンのマージンを画像と統一 */
+	.event .button img {
+		margin: 1.5rem 0 0 0;
 	}
 
 	.event:nth-child(odd) {
@@ -1598,16 +2211,61 @@ body.ohforest-page .information__brand {
 		width: 100%;
 	}
 
+	/* テキストの下に画像を配置 */
 	.event .text {
-		text-align: center;
+		order: 1;
+		text-align: left;
+		margin: 0 0 20px 0;
+		position: relative;
+		left: auto;
+		right: auto;
+	}
+
+	.event img {
+		order: 2;
+		margin: 0;
+		position: relative;
+		left: auto;
+		right: auto;
 	}
 
 	.event .text h3 {
-		font-size: 1.6rem;
+		font-size: 0.9rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		margin-bottom: 0.7em;
 	}
 
 	.event .text p {
-		font-size: 0.95rem;
+		font-size: 0.75rem;
+		line-height: 1.7;
+		letter-spacing: 0.02em;
+	}
+
+	.event .button {
+		width: 100%;
+		display: flex;
+		justify-content: flex-start;
+	}
+
+	.event .button img {
+		width: 300px;
+		margin: 1.5rem 0 0 0 !important;
+		display: block;
+	}
+}
+
+@media screen and (max-width: 768px) {
+	.event .text h3 {
+		font-size: 0.8rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		margin-bottom: 0.6em;
+	}
+	.event .text p {
+		font-size: 0.65rem;
+		line-height: 1.6;
+		letter-spacing: 0.02em;
 	}
 }
 
@@ -1617,8 +2275,29 @@ body.ohforest-page .information__brand {
 }
 
 @media screen and (max-width: 768px) {
+	/* 中央線を左側に移動 */
+	.timeline::before {
+		left: 20px;
+		transform: none;
+	}
+	
+	/* 印を線の上に配置 */
+	.timeline .event::before {
+		left: 20px;
+		transform: translateX(-50%);
+		top: 50%;
+	}
+	
 	.event {
 		flex-direction: column;
+		align-items: flex-start;
+		padding-left: 40px;
+		padding-right: 20px;
+	}
+	
+	/* ボタンのマージンを画像と統一 */
+	.event .button img {
+		margin: 1.5rem 0 0 0;
 	}
 
 	.event:nth-child(odd) {
@@ -1627,6 +2306,27 @@ body.ohforest-page .information__brand {
 
 	.event:nth-child(even) {
 		flex-direction: column;
+	}
+
+	/* テキストの下に画像を配置 */
+	.event .text {
+		order: 1;
+		width: 100%;
+		margin: 0 0 20px 0;
+		position: relative;
+		left: auto;
+		right: auto;
+		text-align: left;
+	}
+
+	.event img {
+		order: 2;
+		width: 100%;
+		max-width: none;
+		margin: 0;
+		position: relative;
+		left: auto;
+		right: auto;
 	}
 
 	.event:nth-child(even) .text,
@@ -2216,13 +2916,17 @@ body.ohforest-page main {
 @media (max-width: 768px) {
     .first_view--ohforest,
     .first_view--ohforest .hero-visual {
-        width: 100vw;
+        width: 100%;
         height: 100vh;
         min-height: 100vh;
+        max-width: 100vw;
+        overflow: hidden;
     }
     .first_view--ohforest .main-visual__image {
-        width: 100vw;
+        width: 100%;
         height: 100vh;
+        max-width: 100%;
+        transform: none;
     }
 }
 
@@ -2630,13 +3334,17 @@ body.osgarden-page .history-section .timeline-item::before {
 @media (max-width: 768px) {
     .first_view--osgarden,
     .first_view--osgarden .hero-visual {
-        width: 100vw;
+        width: 100%;
         height: 100vh;
         min-height: 100vh;
+        max-width: 100vw;
+        overflow: hidden;
     }
     .first_view--osgarden .main-visual__image {
-        width: 100vw;
+        width: 100%;
         height: 100vh;
+        max-width: 100%;
+        transform: none;
     }
 }
 
@@ -3067,194 +3775,329 @@ body.osgarden-page .product-detail-button {
     color: #FFFFFF;
 }
 
-/* 法的ページスタイル */
-.legal-section {
-    padding: 120px 40px 60px;
-    max-width: 1200px;
-    margin: 0 auto;
-}
+/* === HEAD側のレスポンシブ対応 === */
 
-.legal-container {
-    background: #fff;
-    padding: 40px;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-}
-
-.legal-title {
-    font-size: 2rem;
-    margin-bottom: 30px;
-    text-align: center;
-    color: #333;
-    border-bottom: 2px solid #0A2200;
-    padding-bottom: 20px;
-}
-
-.legal-content {
-    line-height: 1.8;
-    color: #666;
-    font-size: 16px;
-}
-
-.legal-content p {
-    margin-bottom: 20px;
-}
-
-.legal-content h2 {
-    font-size: 1.4rem;
-    margin: 30px 0 15px;
-    color: #333;
-}
-
-.legal-content h3 {
-    font-size: 1.2rem;
-    margin: 25px 0 10px;
-    color: #444;
-}
-
-.legal-content ul, .legal-content ol {
-    margin: 15px 0;
-    padding-left: 25px;
-}
-
-.legal-content li {
-    margin-bottom: 8px;
-}
-
-/* 小さなリンクボタンスタイル */
-.legal-links {
-    text-align: right;
-    margin-top: 10px;
-    padding-top: 10px;
-    padding-right: 20px;
-}
-
-.legal-link {
-    color: #666;
-    text-decoration: none;
-    font-size: 12px;
-    margin: 0 15px;
-    border-bottom: 1px solid #666;
-    padding-bottom: 2px;
-    transition: color 0.3s ease, border-bottom-color 0.3s ease;
-}
-
-.legal-link:hover {
-    color: #0A2200;
-    border-bottom-color: #0A2200;
-}
-
-/* レスポンシブ対応 */
+/* 全体的なレスポンシブ対応の強化 */
 @media (max-width: 768px) {
-    .legal-section {
-        padding: 100px 20px 40px;
-    }
-    
-    .legal-container {
-        padding: 20px;
-    }
-    
-    .legal-title {
-        font-size: 1.6rem;
-    }
-    
-    .legal-content {
-        font-size: 14px;
-    }
-    
-    .legal-links {
-        margin-top: 15px;
-        text-align: center;
-        padding-right: 0;
-    }
-    
-    .legal-link {
-        display: block;
-        margin: 10px 0;
-        text-align: center;
-    }
-}
-
-/* 商品画像スライダー */
-.image-slider {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.slider-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: rgba(0, 0, 0, 0.5);
-    color: white;
-    border: none;
-    padding: 10px 15px;
-    font-size: 18px;
-    cursor: pointer;
-    border-radius: 50%;
-    z-index: 10;
-    transition: background-color 0.3s ease;
-}
-
-.slider-btn:hover {
-    background: rgba(0, 0, 0, 0.8);
-}
-
-.prev-btn {
-    left: 10px;
-}
-
-.next-btn {
-    right: 10px;
-}
-
-.image-dots {
-    position: absolute;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 8px;
-    z-index: 10;
-}
-
-.dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.5);
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-.dot.active {
-    background: rgba(255, 255, 255, 1);
-}
-
-/* レスポンシブ対応 */
-@media (max-width: 768px) {
-    .slider-btn {
-        padding: 8px 12px;
-        font-size: 16px;
-    }
-    
-    .prev-btn {
-        left: 5px;
-    }
-    
-    .next-btn {
-        right: 5px;
-    }
-    
-    .image-dots {
-        bottom: 5px;
-    }
-    
-    .dot {
-        width: 8px;
-        height: 8px;
-    }
-}
-
+	html, body {
+	  overflow-x: hidden;
+	  width: 100%;
+	  max-width: 100%;
+	}
+	main {
+	  width: 100%;
+	  max-width: 100%;
+	  overflow-x: hidden;
+	}
+	* {
+	  max-width: 100%;
+	  box-sizing: border-box;
+	}
+	img {
+	  max-width: 100%;
+	  height: auto;
+	}
+	.side-menu {
+	  width: 280px;
+	  left: -280px;
+	}
+	.overlay {
+	  width: 100%;
+	  max-width: 100vw;
+	}
+	.info-popup {
+	  width: 95%;
+	  max-width: 95vw;
+	}
+	.category__grid {
+	  width: 90%;
+	  grid-template-columns: repeat(2, 1fr);
+	  gap: 15px;
+	}
+	.collection__container {
+	  flex-direction: column;
+	  gap: 30px;
+	}
+	.collection__item-image {
+	  width: 100%;
+	  max-width: 350px;
+	  height: auto;
+	  aspect-ratio: 1 / 1;
+	}
+	.collection__item-logo {
+	  height: 120px;
+	  width: 120px;
+	}
+	.ohforest_footer,
+	.orsgarden_footer {
+	  margin-bottom: 24px !important;
+	}
+	.address_footer {
+	  margin-top: 0 !important;
+	}
+	.timeline .event::before {
+	  left: 20px !important;
+	  transform: translateX(-50%) !important;
+	  top: 50% !important;
+	  width: 12px !important;
+	  height: 12px !important;
+	  border-width: 2px !important;
+	  box-shadow: 0 0 0 2px #0A2200, 0 1px 4px rgba(0,0,0,0.08) !important;
+	}
+	body.osgarden-page .footer {
+	  padding: 15px 0 8px;
+	  max-height: 60vh;
+	  overflow: hidden;
+	}
+	body.osgarden-page .footer__content {
+	  flex-direction: column;
+	  padding: 10px 15px;
+	  max-height: 60vh;
+	  overflow: hidden;
+	}
+	body.osgarden-page .ohforest_footer,
+	body.osgarden-page .orsgarden_footer,
+	body.osgarden-page .address_footer {
+	  width: 100%;
+	  padding: 4px 0;
+	  text-align: center;
+	  align-items: center;
+	  border-right: none;
+	  position: relative;
+	}
+	body.osgarden-page .ohforest_footer,
+	body.osgarden-page .orsgarden_footer {
+	  margin-bottom: 15px;
+	}
+	body.osgarden-page .orsgarden_footer {
+	  display: flex;
+	  justify-content: space-between;
+	  align-items: flex-start;
+	  text-align: left;
+	  padding: 4px 0;
+	  width: 100%;
+	}
+	body.osgarden-page .orsgarden_footer .footer-top-section {
+	  display: flex;
+	  justify-content: center;
+	  align-items: flex-start;
+	  width: 100%;
+	  gap: 30px;
+	}
+	body.osgarden-page .orsgarden_footer .footer__logo {
+	  text-align: left;
+	  align-items: flex-start;
+	  margin: 0;
+	  padding: 0;
+	  flex-shrink: 0;
+	}
+	body.osgarden-page .orsgarden_footer .footer__links {
+	  text-align: right;
+	  align-items: flex-end;
+	  margin: 0;
+	  padding: 0;
+	  flex-shrink: 0;
+	}
+	body.osgarden-page .footer__links a {
+	  margin-bottom: 1px;
+	  font-size: 12px;
+	}
+	body.osgarden-page .ohforest_footer::after,
+	body.osgarden-page .orsgarden_footer::after {
+	  content: '';
+	  position: absolute;
+	  bottom: 0;
+	  left: 10%;
+	  width: 80%;
+	  height: 1px;
+	  background-color: rgba(241, 243, 244, 0.3);
+	}
+  }
+  
+  /* さらに下のブレイクポイント */
+  @media (max-width: 480px) {
+	/* 追加の細かい調整（省略） */
+  }
+  
+  @media (max-width: 360px) {
+	/* 追加の細かい調整（省略） */
+  }
+  
+  /* === first viewとhistoryの間の空白を強制削除 === */
+  .first_view.other-page {
+	margin-bottom: 0 !important;
+	padding-bottom: 0 !important;
+  }
+  .first_view.other-page .hero-visual {
+	margin-bottom: 0 !important;
+	padding-bottom: 0 !important;
+  }
+  .history {
+	margin-top: 0 !important;
+	padding-top: 0 !important;
+  }
+  .first_view.other-page + .history {
+	margin-top: 0 !important;
+	padding-top: 0 !important;
+  }
+  
+  /* === ここからマージ相手側（法的ページ・スライダー） === */
+  
+  /* 法的ページスタイル */
+  .legal-section {
+	padding: 120px 40px 60px;
+	max-width: 1200px;
+	margin: 0 auto;
+  }
+  .legal-container {
+	background: #fff;
+	padding: 40px;
+	border-radius: 8px;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+  .legal-title {
+	font-size: 2rem;
+	margin-bottom: 30px;
+	text-align: center;
+	color: #333;
+	border-bottom: 2px solid #0A2200;
+	padding-bottom: 20px;
+  }
+  .legal-content {
+	line-height: 1.8;
+	color: #666;
+	font-size: 16px;
+  }
+  .legal-content p {
+	margin-bottom: 20px;
+  }
+  .legal-content h2 {
+	font-size: 1.4rem;
+	margin: 30px 0 15px;
+	color: #333;
+  }
+  .legal-content h3 {
+	font-size: 1.2rem;
+	margin: 25px 0 10px;
+	color: #444;
+  }
+  .legal-content ul, .legal-content ol {
+	margin: 15px 0;
+	padding-left: 25px;
+  }
+  .legal-content li {
+	margin-bottom: 8px;
+  }
+  .legal-links {
+	text-align: right;
+	margin-top: 10px;
+	padding-top: 10px;
+	padding-right: 20px;
+  }
+  .legal-link {
+	color: #666;
+	text-decoration: none;
+	font-size: 12px;
+	margin: 0 15px;
+	border-bottom: 1px solid #666;
+	padding-bottom: 2px;
+	transition: color 0.3s ease, border-bottom-color 0.3s ease;
+  }
+  .legal-link:hover {
+	color: #0A2200;
+	border-bottom-color: #0A2200;
+  }
+  @media (max-width: 768px) {
+	.legal-section {
+	  padding: 100px 20px 40px;
+	}
+	.legal-container {
+	  padding: 20px;
+	}
+	.legal-title {
+	  font-size: 1.6rem;
+	}
+	.legal-content {
+	  font-size: 14px;
+	}
+	.legal-links {
+	  margin-top: 15px;
+	  text-align: center;
+	  padding-right: 0;
+	}
+	.legal-link {
+	  display: block;
+	  margin: 10px 0;
+	  text-align: center;
+	}
+  }
+  
+  /* 商品画像スライダー */
+  .image-slider {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+  }
+  .slider-btn {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	background: rgba(0, 0, 0, 0.5);
+	color: white;
+	border: none;
+	padding: 10px 15px;
+	font-size: 18px;
+	cursor: pointer;
+	border-radius: 50%;
+	z-index: 10;
+	transition: background-color 0.3s ease;
+  }
+  .slider-btn:hover {
+	background: rgba(0, 0, 0, 0.8);
+  }
+  .prev-btn {
+	left: 10px;
+  }
+  .next-btn {
+	right: 10px;
+  }
+  .image-dots {
+	position: absolute;
+	bottom: 10px;
+	left: 50%;
+	transform: translateX(-50%);
+	display: flex;
+	gap: 8px;
+	z-index: 10;
+  }
+  .dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.5);
+	cursor: pointer;
+	transition: background-color 0.3s ease;
+  }
+  .dot.active {
+	background: rgba(255, 255, 255, 1);
+  }
+  @media (max-width: 768px) {
+	.slider-btn {
+	  padding: 8px 12px;
+	  font-size: 16px;
+	}
+	.prev-btn {
+	  left: 5px;
+	}
+	.next-btn {
+	  right: 5px;
+	}
+	.image-dots {
+	  bottom: 5px;
+	}
+	.dot {
+	  width: 8px;
+	  height: 8px;
+	}
+  }
