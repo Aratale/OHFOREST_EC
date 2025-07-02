@@ -32,7 +32,7 @@ h2 {
 
 /* osg_collection.html専用のbody設定 */
 body.osgarden-page {
-	padding: 80px 0 0 0;
+	padding: 0;
 }
 
 /* osg_collection.html専用のmain設定 */
@@ -1389,10 +1389,30 @@ body.ohforest-page .information__brand {
 .footer__copyright {
 	position: static;
 	margin-top: 0;
+	margin-bottom: 0;
 	text-align: center;
-	padding: 10px 0;
+	padding: 10px 0 0 0;
 	font-size: 16px;
 	color: rgba(241, 243, 244, 0.7);
+}
+
+.legal_links {
+	text-align: center;
+	margin: 0;
+	display: flex;
+	justify-content: center;
+	gap: 20px;
+}
+
+.legal-link {
+	color: rgba(241, 243, 244, 0.7);
+	text-decoration: none;
+	font-size: 14px;
+	transition: opacity 0.3s ease;
+}
+
+.legal-link:hover {
+	opacity: 0.7;
 }
 
 @media (max-width: 768px) {
@@ -2635,10 +2655,13 @@ align-items: center;
    padding: 20px 24px 60px 24px;
  }
  .collection-title {
-   font-size: 32px;
-   margin-bottom: 15px;
+   font-size: 28px;
+   margin-bottom: 20px;
    margin-top: 0px;
-   margin-left: 20px;
+   margin-left: 0 !important;
+   margin-right: 0 !important;
+   text-align: center !important;
+   width: 100%;
  }
  
  .category-filter {
@@ -3570,6 +3593,33 @@ body.osgarden-page .history .event .text {
     background-color: rgba(81, 81, 81, 0.8);
 }
 
+/* osgarden-page用のtimeline中央線とポイント色の設定 */
+body.osgarden-page .timeline::before {
+    background: linear-gradient(to bottom, transparent, #F1F3F4 20%, #F1F3F4 80%, transparent);
+}
+
+body.osgarden-page .event::before {
+    background: #F1F3F4;
+    border: 4px solid #515151;
+    box-shadow: 0 0 0 4px #515151, 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* osgarden-pageのhistory section画像の縁を削除 */
+body.osgarden-page .event img {
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: transparent !important;
+}
+
+/* より具体的なセレクタでhistory section画像の縁を完全に削除 */
+body.osgarden-page .history .event img {
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: transparent !important;
+}
+
 body.osgarden-page .artist {
     background-color: #944301;
 }
@@ -3617,17 +3667,37 @@ body.osgarden-page .side-menu {
 
 /* osgarden-pageのスクロール問題を修正 */
 body.osgarden-page .first_view {
-    overflow: visible;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
 }
 
 body.osgarden-page .hero-visual {
-    overflow: visible;
+    height: 100vh;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    margin-top: 0;
 }
 
+body.osgarden-page .hero-visual .main-visual__image {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
 
-
-body.osgarden-page .hero-visual {
-    margin-top: -80px;
+body.osgarden-page .hero-visual .hero__logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    max-width: 300px;
+    height: auto;
 }
 
 body.osgarden-page {
@@ -3636,16 +3706,154 @@ body.osgarden-page {
 
 body.osgarden-page main {
     background-color: #FFFFFF;
-    margin-top: 80px;
+    margin-top: 0;
 }
 
 body.osgarden-page .recommend {
     background-color: #FFFFFF;
-    padding-top: 0;
+    padding-top: 80px;
 }
 
 body.osgarden-page .recommend__container {
     padding-top: 10rem;
+}
+
+/* recommend sectionのスライダーボタンをPC表示時に非表示 */
+body.osgarden-page .recommend__slider-btn {
+    display: none;
+}
+
+body.osgarden-page .recommend__slider-dots {
+    display: none;
+}
+
+/* PC表示時のrecommend sectionのレイアウト */
+body.osgarden-page .recommend__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* モバイル表示時のみスライダーボタンを表示 */
+@media (max-width: 768px) {
+    body.osgarden-page .recommend__slider-container {
+        position: relative;
+        overflow: visible;
+        width: 100%;
+        margin: 0 auto;
+    }
+    
+    body.osgarden-page .recommend__slider-btn {
+        display: flex;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        cursor: pointer;
+        z-index: 10;
+        transition: all 0.3s ease;
+        color: #944301;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        width: auto;
+        height: auto;
+        padding: 10px;
+    }
+    
+    body.osgarden-page .recommend__slider-btn:hover {
+        color: #7a3700;
+        transform: translateY(-50%) scale(1.1);
+    }
+    
+    body.osgarden-page .recommend__slider-btn--prev::before {
+        content: "‹";
+        font-family: inherit;
+        font-size: 24px;
+        line-height: 1;
+    }
+    
+    body.osgarden-page .recommend__slider-btn--next::before {
+        content: "›";
+        font-family: inherit;
+        font-size: 24px;
+        line-height: 1;
+    }
+    
+    body.osgarden-page .recommend__slider-btn--prev {
+        left: -40px;
+    }
+    
+    body.osgarden-page .recommend__slider-btn--next {
+        right: -40px;
+    }
+    
+    body.osgarden-page .recommend__slider-dots {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 2rem;
+    }
+    
+    body.osgarden-page .recommend__slider-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(148, 67, 1, 0.3);
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    body.osgarden-page .recommend__slider-dot.active {
+        background: #944301;
+        transform: scale(1.1);
+    }
+    
+    body.osgarden-page .recommend__slider-dot:hover {
+        background: rgba(148, 67, 1, 0.6);
+    }
+    
+    /* モバイル時はスライダーとして動作 */
+    body.osgarden-page .recommend__list {
+        display: flex;
+        grid-template-columns: none;
+        overflow: hidden;
+    }
+}
+
+/* 480px以下の場合のボタンサイズ調整 */
+@media (max-width: 480px) {
+    body.osgarden-page .recommend__slider-btn {
+        font-size: 20px;
+        padding: 8px;
+    }
+    
+    body.osgarden-page .recommend__slider-btn--prev::before,
+    body.osgarden-page .recommend__slider-btn--next::before {
+        font-size: 20px;
+    }
+    
+    body.osgarden-page .recommend__slider-btn--prev {
+        left: -45px;
+    }
+    
+    body.osgarden-page .recommend__slider-btn--next {
+        right: -45px;
+    }
+    
+    body.osgarden-page .recommend__slider-dots {
+        margin-top: 1.5rem;
+        gap: 10px;
+    }
+    
+    body.osgarden-page .recommend__slider-dot {
+        width: 10px;
+        height: 10px;
+    }
 }
 
 .category {
@@ -3779,6 +3987,21 @@ body.osgarden-page .side-menu__link {
 body.osgarden-page .first_view.other-page,
 body.osgarden-page .first_view.other-page * {
     color: #000000 !important;
+}
+
+/* osgarden-pageのother-pageではヘッダー分のマージンを追加 */
+body.osgarden-page .first_view.other-page {
+    margin-top: 80px;
+}
+
+/* osg_aboutus.htmlのみmainの背景色を#515151に設定 */
+body.aboutus-page main {
+    background-color: #515151;
+}
+
+/* osg_aboutus.html専用のボタンサイズ調整 */
+body.aboutus-page .event .button img {
+    width: 150px !important;
 }
 
 /* osgarden-pageのhistory sectionとartist sectionは白色に設定 */
@@ -3973,6 +4196,11 @@ body.information-page .tab-button.active::after {
 body.osgarden-page h1.collection-title {
     text-align: left !important;
     margin-left: 300px !important;
+}
+
+/* osg_collection.html専用のmainにヘッダー分のマージンを追加 */
+body.osgarden-page .collection-section {
+    margin-top: 80px;
 }
 
 body.osgarden-page .category-filter {
@@ -4715,5 +4943,15 @@ body.osgarden-page .product-detail-button {
 .first_view.other-page + .history {
 	margin-top: 0 !important;
 	padding-top: 0 !important;
+}
+
+/* osg_aboutus.htmlのみmainの背景色を#151515に設定 */
+body.aboutus-page main {
+    background-color: #515151;
+}
+
+/* osg_aboutus.html専用のボタンサイズ調整 */
+body.aboutus-page .event .button img {
+    width: 150px !important;
 }
 

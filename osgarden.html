@@ -99,9 +99,16 @@
             <section id="recommend" class="recommend">
                 <div class="recommend__container">
                     <h1 class="recommend__title">Recommend</h1>
-                    <ul class="recommend__list" id="osgarden-recommend-list">
+                    <div class="recommend__slider-container">
+                        <button class="recommend__slider-btn recommend__slider-btn--prev" id="recommend-prev-btn" aria-label="前のおすすめ商品"></button>
+                        <ul class="recommend__list" id="osgarden-recommend-list">
+                            <!-- JavaScriptで動的に生成 -->
+                        </ul>
+                        <button class="recommend__slider-btn recommend__slider-btn--next" id="recommend-next-btn" aria-label="次のおすすめ商品"></button>
+                    </div>
+                    <div class="recommend__slider-dots" id="recommend-dots">
                         <!-- JavaScriptで動的に生成 -->
-                    </ul>
+                    </div>
                 </div>
             </section>
             <!----- /recommend section ----->
@@ -222,7 +229,7 @@
                     京都府木津川市南加茂台6-12-1</p>
                 </div>
             </div>
-            <div class="legal-links">
+            <div class="legal_links">
                 <a href="tokusho.html" class="legal-link">特定商取引法</a>
                 <a href="privacy.html" class="legal-link">プライバシーポリシー</a>
                 <a href="terms.html" class="legal-link">利用規約</a>
@@ -270,29 +277,131 @@
         document.addEventListener('DOMContentLoaded', function() {
           // osg_collection.jsのitems配列にアクセスするため、グローバル変数として定義
           if (typeof window.items === 'undefined') return;
-          const recommendList = document.getElementById('osgarden-recommend-list');
-          if (!recommendList) return;
-          recommendList.innerHTML = '';
+          
           // recommend: 'true'の商品のみをフィルタリング
-          const recommendItems = window.items.filter(item => item.recommend === 'true').slice(0, 3);
-          recommendItems.forEach(function(item, idx) {
-            const li = document.createElement('li');
-            li.className = 'recommend__item';
-            li.innerHTML = `
-              <a href="osg_product_detail.html?id=${item.id}" class="recommend__link">
-                <div class="recommend__image-container">
-                    <img src="${item.img}" alt="${item.name || ''}" class="recommend__image">
-                    <div class="item-overlay"></div>
-                </div>
-                <div class="recommend__text-content">
-                    <p class="recommend__price">${item.price || ''}</p>
-                    <p class="recommend__description">${item.discription || ''}</p>
-                </div>
-              </a>
-            `;
-            recommendList.appendChild(li);
-          });
+          const recommendItems = window.items.filter(item => item.recommend === 'true');
+          
+          if (recommendItems.length === 0) return;
+          
+          // スライダー機能を初期化
+          initRecommendSlider(recommendItems);
         });
+        
+        function initRecommendSlider(items) {
+          const recommendList = document.getElementById('osgarden-recommend-list');
+          const prevBtn = document.getElementById('recommend-prev-btn');
+          const nextBtn = document.getElementById('recommend-next-btn');
+          const dotsContainer = document.getElementById('recommend-dots');
+          
+          if (!recommendList || !prevBtn || !nextBtn || !dotsContainer) return;
+          
+          let currentIndex = 0;
+          let itemsPerPage = window.innerWidth <= 768 ? 1 : 3; // レスポンシブ対応
+          let totalPages = Math.ceil(items.length / itemsPerPage);
+          
+          // 初期表示
+          updateDisplay();
+          updateDots();
+          updateButtons();
+          
+          // ドットを生成
+          function updateDots() {
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i < totalPages; i++) {
+              const dot = document.createElement('div');
+              dot.className = `recommend__slider-dot ${i === currentIndex ? 'active' : ''}`;
+              dot.addEventListener('click', () => goToPage(i));
+              dotsContainer.appendChild(dot);
+            }
+          }
+          
+          // 表示更新
+          function updateDisplay() {
+            recommendList.innerHTML = '';
+            const startIndex = currentIndex * itemsPerPage;
+            const endIndex = Math.min(startIndex + itemsPerPage, items.length);
+            
+            for (let i = startIndex; i < endIndex; i++) {
+              const item = items[i];
+              const li = document.createElement('li');
+              li.className = 'recommend__item';
+              li.innerHTML = `
+                <a href="osg_product_detail.html?id=${item.id}" class="recommend__link">
+                  <div class="recommend__image-container">
+                      <img src="${item.img}" alt="${item.name || ''}" class="recommend__image">
+                      <div class="item-overlay"></div>
+                  </div>
+                  <div class="recommend__text-content">
+                      <p class="recommend__price">${item.price || ''}</p>
+                      <p class="recommend__description">${item.discription || ''}</p>
+                  </div>
+                </a>
+              `;
+              recommendList.appendChild(li);
+            }
+          }
+          
+          // ボタンの状態更新（循環型では常に有効）
+          function updateButtons() {
+            // 循環型なので常にボタンは有効
+            prevBtn.disabled = false;
+            nextBtn.disabled = false;
+            
+            prevBtn.style.opacity = '1';
+            nextBtn.style.opacity = '1';
+          }
+          
+          // ページ移動（循環型）
+          function goToPage(pageIndex) {
+            // 循環処理
+            if (pageIndex < 0) {
+              pageIndex = totalPages - 1;  // 最初に戻る
+            } else if (pageIndex >= totalPages) {
+              pageIndex = 0;  // 最後に戻る
+            }
+            
+            currentIndex = pageIndex;
+            updateDisplay();
+            updateDots();
+            updateButtons();
+          }
+          
+          // 前へボタン（循環型）
+          function prevPage() {
+            goToPage(currentIndex - 1);
+          }
+          
+          // 次へボタン（循環型）
+          function nextPage() {
+            goToPage(currentIndex + 1);
+          }
+          
+          // イベントリスナーを追加
+          prevBtn.addEventListener('click', prevPage);
+          nextBtn.addEventListener('click', nextPage);
+          
+          // レスポンシブ対応
+          function handleResize() {
+            const newItemsPerPage = window.innerWidth <= 768 ? 1 : 3;
+            if (newItemsPerPage !== itemsPerPage) {
+              // 設定を更新
+              itemsPerPage = newItemsPerPage;
+              totalPages = Math.ceil(items.length / itemsPerPage);
+              
+              // 現在のインデックスが範囲外になった場合は最初のページに戻る
+              if (currentIndex >= totalPages) {
+                currentIndex = 0;
+              }
+              
+              // 表示を更新
+              updateDisplay();
+              updateDots();
+              updateButtons();
+            }
+          }
+          
+          window.addEventListener('resize', handleResize);
+        }
         </script>
     </body>
 </html>

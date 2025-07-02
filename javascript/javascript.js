@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function handleScroll() {
         if (mainVisual && isHeroPage) {
             const mainVisualBottom = mainVisual.getBoundingClientRect().bottom;
-            const triggerPoint = window.innerHeight * 0.8; // 画面の80%の位置でトリガー
+            const triggerPoint = window.innerHeight * 0.5; // 画面の50%の位置でトリガー（first viewの中央）
             if (mainVisualBottom < triggerPoint) {
                 header.classList.add('scrolled');
             } else {
