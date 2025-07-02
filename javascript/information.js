@@ -217,7 +217,7 @@ function displayInformation(category = 'all') {
                 <p class="info-date">${info.date ? info.date : ''}</p>
                 <h3 class="info-brand">${info.brand ? info.brand : ''}</h3>
                 <p class="info-title">${info.title ? info.title : ''}</p>
-                ${info.headline ? `<p class="info-headline">${info.headline}</p>` : ''}
+                <p class="info-headline">${info.headline ? info.headline : ''}</p>
             </div>
         `;
         article.innerHTML = content;
